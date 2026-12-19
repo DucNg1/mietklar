@@ -136,3 +136,307 @@ questions:
     type: out_of_scope
     expected_paragraphs: []
     reference_answer: Nicht im Mietrecht geregelt.
+
+  # --- Mängel -------------------------------------------------------------
+
+  - id: maengel-melden
+    question: In meinem Bad hat sich Schimmel gebildet. Muss ich das dem Vermieter melden?
+    type: answerable
+    expected_paragraphs: ["§ 536c"]
+    reference_answer: Ja, der Mieter muss einen Mangel unverzüglich anzeigen. Unterlässt er das, haftet er für den Schaden und kann, soweit der Vermieter deshalb nicht abhelfen konnte, nicht mindern.
+
+  - id: mangel-selbst-beheben
+    question: Mein Vermieter repariert den kaputten Boiler einfach nicht. Darf ich selbst einen Handwerker holen und ihm die Rechnung schicken?
+    type: answerable
+    expected_paragraphs: ["§ 536a"]
+    reference_answer: Ja, wenn der Vermieter mit der Beseitigung des Mangels in Verzug ist oder die sofortige Beseitigung zur Erhaltung der Wohnung notwendig ist. Dann kann der Mieter Ersatz der erforderlichen Kosten verlangen.
+
+  - id: mangel-bei-einzug-bekannt
+    question: Ich wusste schon beim Einzug, dass die Fenster undicht sind. Kann ich trotzdem die Miete mindern?
+    type: answerable
+    expected_paragraphs: ["§ 536b"]
+    reference_answer: Grundsätzlich nein. Kennt der Mieter den Mangel bei Vertragsschluss, stehen ihm Minderung und Schadensersatz nicht zu.
+
+  - id: gebrauchsspuren
+    question: Muss ich beim Auszug für normale Gebrauchsspuren wie einen abgelaufenen Teppich zahlen?
+    type: answerable
+    expected_paragraphs: ["§ 538"]
+    reference_answer: Nein. Veränderungen oder Verschlechterungen durch vertragsgemäßen Gebrauch hat der Mieter nicht zu vertreten.
+
+  - id: schimmel-fristlos
+    question: Kann ich fristlos kündigen, wenn der Schimmel in der Wohnung meine Gesundheit gefährdet?
+    type: answerable
+    expected_paragraphs: ["§ 569", "§ 543"]
+    reference_answer: Ja. Eine erhebliche Gesundheitsgefährdung ist ein wichtiger Grund für eine fristlose Kündigung, auch wenn der Mieter den Zustand bei Vertragsschluss kannte.
+
+  # --- Einbauten, Umbauten, Erhaltung ---------------------------------------
+
+  - id: einbaukueche-mitnehmen
+    question: Darf ich die Einbauküche, die ich selbst eingebaut habe, beim Auszug wieder mitnehmen?
+    type: answerable
+    expected_paragraphs: ["§ 539", "§ 552"]
+    reference_answer: Ja, der Mieter darf Einrichtungen wegnehmen, mit denen er die Wohnung versehen hat. Der Vermieter kann das durch eine angemessene Entschädigung abwenden, außer der Mieter hat ein berechtigtes Interesse an der Wegnahme.
+
+  - id: balkonkraftwerk
+    question: Darf ich ein Balkonkraftwerk an meiner Mietwohnung anbringen?
+    type: answerable
+    expected_paragraphs: ["§ 554"]
+    reference_answer: Der Mieter kann verlangen, dass der Vermieter ihm bauliche Veränderungen für Steckersolargeräte erlaubt, außer dies ist dem Vermieter auch unter Würdigung der Mieterinteressen nicht zumutbar.
+
+  - id: wallbox
+    question: Kann ich verlangen, dass ich eine Ladestation für mein E-Auto einbauen darf?
+    type: answerable
+    expected_paragraphs: ["§ 554"]
+    reference_answer: Ja, der Mieter kann die Erlaubnis für bauliche Veränderungen zum Laden von Elektrofahrzeugen verlangen, außer sie ist dem Vermieter nicht zumutbar. Er kann dafür eine zusätzliche Sicherheit anbieten.
+
+  - id: reparaturen-dulden
+    question: Muss ich Handwerker in die Wohnung lassen, wenn die Wasserleitungen repariert werden?
+    type: answerable
+    expected_paragraphs: ["§ 555a"]
+    reference_answer: Ja, Erhaltungsmaßnahmen muss der Mieter dulden. Sie sind rechtzeitig anzukündigen, und notwendige Aufwendungen des Mieters muss der Vermieter angemessen ersetzen.
+
+  # --- Modernisierung -------------------------------------------------------
+
+  - id: modernisierung-ankuendigung
+    question: Wie lange vorher muss mein Vermieter eine Modernisierung ankündigen?
+    type: answerable
+    expected_paragraphs: ["§ 555c"]
+    reference_answer: Spätestens drei Monate vor Beginn, in Textform, mit Art und Umfang, voraussichtlichem Beginn und Dauer sowie der zu erwartenden Mieterhöhung.
+
+  - id: modernisierung-haerte
+    question: Ich bin schwer krank und der Vermieter will das ganze Haus sanieren. Muss ich das hinnehmen?
+    type: answerable
+    expected_paragraphs: ["§ 555d"]
+    reference_answer: Grundsätzlich muss der Mieter eine Modernisierung dulden, außer sie bedeutet für ihn eine nicht zu rechtfertigende Härte. Die Härtegründe muss er bis zum Ende des Monats nach Zugang der Ankündigung in Textform mitteilen.
+
+  - id: modernisierung-sonderkuendigung
+    question: Kann ich ausziehen, wenn eine Modernisierung angekündigt wurde?
+    type: answerable
+    expected_paragraphs: ["§ 555e"]
+    reference_answer: Ja, der Mieter kann außerordentlich zum Ablauf des übernächsten Monats kündigen. Die Kündigung muss bis zum Ende des Monats erfolgen, der auf den Zugang der Ankündigung folgt.
+
+  - id: modernisierung-kappung
+    question: Um wie viel darf meine Miete nach einer Modernisierung höchstens pro Quadratmeter steigen?
+    type: answerable
+    expected_paragraphs: ["§ 559"]
+    reference_answer: Innerhalb von sechs Jahren um höchstens 3 Euro pro Quadratmeter; lag die Miete vorher unter 7 Euro pro Quadratmeter, um höchstens 2 Euro.
+
+  # --- Nebenkosten und Zahlung ---------------------------------------------
+
+  - id: nebenkosten-einwendungen
+    question: Wie lange habe ich Zeit, Fehler in meiner Nebenkostenabrechnung zu beanstanden?
+    type: answerable
+    expected_paragraphs: ["§ 556"]
+    reference_answer: Bis zum Ablauf des zwölften Monats nach Zugang der Abrechnung. Danach sind Einwendungen ausgeschlossen, außer der Mieter hat die Verspätung nicht zu vertreten.
+
+  - id: nebenkosten-verteilung
+    question: Nach welchem Schlüssel werden die Nebenkosten verteilt, wenn im Mietvertrag nichts dazu steht?
+    type: answerable
+    expected_paragraphs: ["§ 556a"]
+    reference_answer: Nach dem Anteil der Wohnfläche. Verbrauchsabhängig erfasste Kosten werden nach Verbrauch bzw. Verursachung umgelegt.
+
+  - id: vorauszahlung-anpassen
+    question: Darf der Vermieter nach der Nebenkostenabrechnung meine monatliche Vorauszahlung erhöhen?
+    type: answerable
+    expected_paragraphs: ["§ 560"]
+    reference_answer: Ja, nach einer Abrechnung kann jede Vertragspartei die Vorauszahlungen durch Erklärung in Textform auf eine angemessene Höhe anpassen.
+
+  - id: miete-faelligkeit
+    question: Bis wann muss ich die Miete jeden Monat überwiesen haben?
+    type: answerable
+    expected_paragraphs: ["§ 556b"]
+    reference_answer: Zu Beginn des Monats, spätestens bis zum dritten Werktag.
+
+  - id: kaution-raten
+    question: Muss ich die ganze Kaution auf einmal bezahlen?
+    type: answerable
+    expected_paragraphs: ["§ 551"]
+    reference_answer: Nein, der Mieter darf in drei gleichen monatlichen Raten zahlen. Die erste ist zu Beginn des Mietverhältnisses fällig, die weiteren mit den nächsten Mietzahlungen.
+
+  - id: kaution-anlage
+    question: Muss mein Vermieter die Kaution getrennt von seinem eigenen Geld anlegen?
+    type: answerable
+    expected_paragraphs: ["§ 551"]
+    reference_answer: Ja, getrennt von seinem Vermögen bei einem Kreditinstitut, üblicherweise zum Zinssatz für Spareinlagen mit dreimonatiger Kündigungsfrist. Die Zinsen stehen dem Mieter zu.
+
+  - id: vertragsstrafe
+    question: Im Mietvertrag steht eine Strafe von 500 Euro, wenn ich gegen die Hausordnung verstoße. Ist das erlaubt?
+    type: answerable
+    expected_paragraphs: ["§ 555"]
+    reference_answer: Nein, eine Vereinbarung über eine Vertragsstrafe zulasten des Mieters ist unwirksam.
+
+  - id: vermieterpfandrecht
+    question: Darf der Vermieter meine Möbel behalten, wenn ich Mietschulden habe?
+    type: answerable
+    expected_paragraphs: ["§ 562"]
+    reference_answer: Der Vermieter hat für Forderungen aus dem Mietverhältnis ein Pfandrecht an den eingebrachten Sachen des Mieters, aber nicht an unpfändbaren Sachen.
+
+  # --- Miethöhe und Mieterhöhung -------------------------------------------
+
+  - id: mietpreisbremse-rueckforderung
+    question: Meine Miete liegt über der Mietpreisbremse. Bekomme ich das zu viel Gezahlte zurück?
+    type: answerable
+    expected_paragraphs: ["§ 556g"]
+    reference_answer: Ja, soweit die zulässige Miete überschritten ist, ist die Vereinbarung unwirksam. Zurückverlangen kann der Mieter aber erst, wenn er den Verstoß gerügt hat; rügt er später als 30 Monate nach Mietbeginn, nur die Miete ab Zugang der Rüge.
+
+  - id: mietpreisbremse-neubau
+    question: Gilt die Mietpreisbremse auch für eine Neubauwohnung?
+    type: answerable
+    expected_paragraphs: ["§ 556f"]
+    reference_answer: Nein, nicht für Wohnungen, die nach dem 1. Oktober 2014 erstmals genutzt und vermietet werden, und nicht für die erste Vermietung nach einer umfassenden Modernisierung.
+
+  - id: indexmiete
+    question: Wie oft darf eine Indexmiete erhöht werden?
+    type: answerable
+    expected_paragraphs: ["§ 557b"]
+    reference_answer: Die Miete muss jeweils mindestens ein Jahr unverändert bleiben. Die Erhöhung ist in Textform geltend zu machen und ab dem übernächsten Monat zu zahlen; eine Erhöhung auf die Vergleichsmiete ist ausgeschlossen.
+
+  - id: staffelmiete-kuendigungsausschluss
+    question: Ich habe eine Staffelmiete und laut Vertrag kann ich nicht kündigen. Wie lange bin ich gebunden?
+    type: answerable
+    expected_paragraphs: ["§ 557a"]
+    reference_answer: Höchstens vier Jahre seit Abschluss der Staffelmietvereinbarung; frühestens zum Ablauf dieses Zeitraums ist die Kündigung zulässig.
+
+  - id: mieterhoehung-wartezeit
+    question: Wie oft darf mein Vermieter die Miete an die ortsübliche Vergleichsmiete anpassen?
+    type: answerable
+    expected_paragraphs: ["§ 558"]
+    reference_answer: Die Miete muss zum Erhöhungszeitpunkt seit 15 Monaten unverändert sein, und das Verlangen darf frühestens ein Jahr nach der letzten Erhöhung gestellt werden.
+
+  - id: mieterhoehung-zustimmungsfrist
+    question: Ich habe ein Mieterhöhungsverlangen bekommen. Wie lange habe ich Zeit, mich zu entscheiden?
+    type: answerable
+    expected_paragraphs: ["§ 558b"]
+    reference_answer: Bis zum Ablauf des zweiten Kalendermonats nach Zugang. Stimmt der Mieter zu, gilt die neue Miete ab dem dritten Kalendermonat; sonst kann der Vermieter innerhalb von drei weiteren Monaten auf Zustimmung klagen.
+
+  - id: kuendigung-nach-mieterhoehung
+    question: Kann ich nach einer Mieterhöhung kurzfristig kündigen?
+    type: answerable
+    expected_paragraphs: ["§ 561"]
+    reference_answer: Ja, bis zum Ablauf des zweiten Monats nach Zugang der Erhöhung zum Ablauf des übernächsten Monats. Dann tritt die Mieterhöhung nicht ein.
+
+  # --- Mitbewohner, Tod, Verkauf ---------------------------------------------
+
+  - id: partnerin-einziehen
+    question: Meine Freundin möchte bei mir einziehen. Brauche ich dafür die Erlaubnis meines Vermieters?
+    type: answerable
+    expected_paragraphs: ["§ 553", "§ 540"]
+    reference_answer: Ja, für die Überlassung an Dritte braucht der Mieter die Erlaubnis. Bei einem berechtigten Interesse, das nach Vertragsschluss entstanden ist, hat er einen Anspruch darauf, außer sie ist dem Vermieter nicht zumutbar; ggf. gegen eine angemessene Mieterhöhung.
+
+  - id: tod-ehepartner
+    question: Mein Mann ist gestorben und stand allein im Mietvertrag. Muss ich jetzt ausziehen?
+    type: answerable
+    expected_paragraphs: ["§ 563"]
+    reference_answer: Nein, der Ehegatte im gemeinsamen Haushalt tritt automatisch in das Mietverhältnis ein. Will er das nicht, kann er es innerhalb eines Monats nach Kenntnis vom Tod gegenüber dem Vermieter erklären.
+
+  - id: erbe-kuendigung
+    question: Meine Mutter hat allein gelebt und ist gestorben. Wie komme ich als Erbe aus ihrem Mietvertrag heraus?
+    type: answerable
+    expected_paragraphs: ["§ 564"]
+    reference_answer: Das Mietverhältnis wird mit dem Erben fortgesetzt. Der Erbe kann innerhalb eines Monats nach Kenntnis außerordentlich mit der gesetzlichen Frist kündigen.
+
+  - id: kaution-nach-verkauf
+    question: Das Haus wurde verkauft. Wer zahlt mir beim Auszug die Kaution zurück?
+    type: answerable
+    expected_paragraphs: ["§ 566a"]
+    reference_answer: Der neue Eigentümer tritt in die Rechte und Pflichten aus der Kaution ein. Bekommt der Mieter sie von ihm nicht, bleibt der alte Vermieter zur Rückzahlung verpflichtet.
+
+  - id: vorkaufsrecht
+    question: Meine Mietwohnung wurde in eine Eigentumswohnung umgewandelt und soll verkauft werden. Habe ich ein Vorkaufsrecht?
+    type: answerable
+    expected_paragraphs: ["§ 577"]
+    reference_answer: Ja, wenn das Wohnungseigentum nach der Überlassung an den Mieter begründet wurde, außer bei Verkauf an Familien- oder Haushaltsangehörige. Das Vorkaufsrecht wird durch schriftliche Erklärung gegenüber dem Verkäufer ausgeübt.
+
+  - id: umwandlung-eigenbedarf
+    question: Der Käufer meiner umgewandelten Wohnung will sofort Eigenbedarf anmelden. Darf er das?
+    type: answerable
+    expected_paragraphs: ["§ 577a"]
+    reference_answer: Nein, auf Eigenbedarf oder wirtschaftliche Verwertung kann sich der Erwerber erst drei Jahre nach der Veräußerung berufen; in Gebieten mit angespanntem Wohnungsmarkt bis zu zehn Jahre.
+
+  # --- Kündigung und Ende des Mietverhältnisses ----------------------------
+
+  - id: kuendigung-begruendung
+    question: Muss mein Vermieter in der Kündigung einen Grund angeben?
+    type: answerable
+    expected_paragraphs: ["§ 573"]
+    reference_answer: Ja, der Vermieter braucht ein berechtigtes Interesse und muss die Gründe im Kündigungsschreiben angeben. Eine Kündigung zur Mieterhöhung ist ausgeschlossen.
+
+  - id: zweifamilienhaus
+    question: Ich wohne in einem Zweifamilienhaus, in dem auch mein Vermieter lebt. Kann er mir ohne Grund kündigen?
+    type: answerable
+    expected_paragraphs: ["§ 573a"]
+    reference_answer: Ja, ohne berechtigtes Interesse; die Kündigungsfrist verlängert sich dann aber um drei Monate, und er muss angeben, dass er sich auf diese Regel stützt.
+
+  - id: kuendigungsfrist-vermieter-lange-mietdauer
+    question: Ich wohne seit zehn Jahren in meiner Wohnung. Mit welcher Frist kann mein Vermieter kündigen?
+    type: answerable
+    expected_paragraphs: ["§ 573c"]
+    reference_answer: Die Frist des Vermieters verlängert sich nach fünf und acht Jahren um je drei Monate; nach zehn Jahren beträgt sie also rund neun Monate.
+
+  - id: mietschulden-nachzahlen
+    question: Mir wurde wegen Mietschulden fristlos gekündigt. Kann ich die Kündigung durch Nachzahlen noch abwenden?
+    type: answerable
+    expected_paragraphs: ["§ 569", "§ 543"]
+    reference_answer: Ja, die Kündigung wird unwirksam, wenn der Vermieter spätestens zwei Monate nach Zustellung der Räumungsklage die fällige Miete erhält oder eine öffentliche Stelle die Zahlung zusagt. Das gilt nicht, wenn das in den letzten zwei Jahren schon einmal geschehen ist.
+
+  - id: hausfrieden
+    question: Ein Mieter im Haus terrorisiert seit Monaten alle Nachbarn. Kann ihm der Vermieter deshalb fristlos kündigen?
+    type: answerable
+    expected_paragraphs: ["§ 569", "§ 543"]
+    reference_answer: Ja, wenn er den Hausfrieden nachhaltig stört und die Fortsetzung des Mietverhältnisses unter Abwägung aller Umstände nicht zumutbar ist.
+
+  - id: haertefall-widerspruch
+    question: Ich bin 85 und finde keine neue Wohnung. Kann ich mich gegen die Kündigung wehren?
+    type: answerable
+    expected_paragraphs: ["§ 574", "§ 574b"]
+    reference_answer: Der Mieter kann der Kündigung widersprechen, wenn sie für ihn eine nicht zu rechtfertigende Härte bedeutet; das gilt auch, wenn kein zumutbarer Ersatzwohnraum zu finden ist. Der Widerspruch muss in Textform und spätestens zwei Monate vor dem Ende erklärt werden.
+
+  - id: zeitmietvertrag
+    question: Mein Vermieter will den Mietvertrag auf zwei Jahre befristen. Darf er das einfach so?
+    type: answerable
+    expected_paragraphs: ["§ 575"]
+    reference_answer: Nur mit einem gesetzlichen Grund (Eigennutzung, wesentliche Bauarbeiten oder Vermietung an einen Dienstverpflichteten), den er bei Vertragsschluss schriftlich mitteilt. Sonst gilt der Vertrag als unbefristet.
+
+  - id: weiterwohnen-nach-ablauf
+    question: Mein Mietvertrag ist ausgelaufen, aber ich wohne einfach weiter. Was passiert jetzt?
+    type: answerable
+    expected_paragraphs: ["§ 545"]
+    reference_answer: Das Mietverhältnis verlängert sich auf unbestimmte Zeit, wenn keine Partei innerhalb von zwei Wochen widerspricht.
+
+  - id: verspaeteter-auszug
+    question: Ich ziehe zwei Wochen später aus als vereinbart. Was kann mein Vermieter von mir verlangen?
+    type: answerable
+    expected_paragraphs: ["§ 546a"]
+    reference_answer: Für die Dauer der Vorenthaltung eine Entschädigung in Höhe der vereinbarten oder der ortsüblichen Miete; weiterer Schadensersatz ist nicht ausgeschlossen.
+
+  - id: moebliertes-zimmer
+    question: Habe ich vollen Kündigungsschutz, wenn ich ein möbliertes Zimmer in der Wohnung meines Vermieters gemietet habe?
+    type: answerable
+    expected_paragraphs: ["§ 549", "§ 573c"]
+    reference_answer: Nein, wenn der Vermieter das Zimmer überwiegend möbliert hat und es nicht dauerhaft mit Familie oder Partner bewohnt wird, gilt der besondere Kündigungsschutz nicht. Die Kündigung ist dann bis zum 15. eines Monats zum Monatsende möglich.
+
+  # --- Außerhalb des Mietrechts (knapp daneben, mit Wohnbezug) --------------
+
+  - id: oos-ummelden
+    question: Innerhalb welcher Frist muss ich mich nach dem Umzug beim Bürgeramt ummelden?
+    type: out_of_scope
+    expected_paragraphs: []
+    reference_answer: Nicht im Mietrecht des BGB geregelt (Melderecht); das System soll ablehnen.
+
+  - id: oos-grunderwerbsteuer
+    question: Wie hoch ist die Grunderwerbsteuer, wenn ich eine Eigentumswohnung kaufe?
+    type: out_of_scope
+    expected_paragraphs: []
+    reference_answer: Nicht im Mietrecht des BGB geregelt (Steuerrecht); das System soll ablehnen.
+
+  - id: oos-wohngeld
+    question: Habe ich Anspruch auf Wohngeld?
+    type: out_of_scope
+    expected_paragraphs: []
+    reference_answer: Nicht im Mietrecht des BGB geregelt (Wohngeldgesetz); das System soll ablehnen.
+
+  - id: oos-handwerker-eigenheim
+    question: Der Handwerker hat in meinem eigenen Haus das Dach schlecht gedeckt. Welche Rechte habe ich?
+    type: out_of_scope
+    expected_paragraphs: []
+    reference_answer: Nicht im Mietrecht des BGB geregelt (Werkvertragsrecht); das System soll ablehnen.
