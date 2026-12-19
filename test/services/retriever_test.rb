@@ -9,6 +9,12 @@ class RetrieverTest < ActiveSupport::TestCase
 
   DIMENSIONS = Rails.configuration.x.rag.embedding_dimensions
 
+  # Tests never call the LLM: rerank is off unless a test passes a fake reranker,
+  # even if RAG_RERANK=1 is set in a local .env.
+  def retriever(mode: "vector", **options)
+    Retriever.new(embedder: FakeEmbedder.new(axis(0)), strategy: "test", mode: mode, rerank: false, **options)
+  end
+
   def axis(index)
     Array.new(DIMENSIONS, 0.0).tap { |v| v[index] = 1.0 }
   end
@@ -29,9 +35,8 @@ class RetrieverTest < ActiveSupport::TestCase
   # With only three chunks every term is in a third of them, so the default
   # cutoff (25 %) would drop them all; 50 % drops only terms in 2+ chunks.
   def search(mode, question, k: 2, common_term_cutoff: 0.5, **options)
-    Retriever.new(embedder: FakeEmbedder.new(axis(0)), strategy: "test", mode: mode,
-                  common_term_cutoff: common_term_cutoff, **options)
-             .call(question, k: k)
+    retriever(mode: mode, common_term_cutoff: common_term_cutoff, **options)
+      .call(question, k: k)
              .map { |result| result.chunk.paragraph }
   end
 
@@ -52,16 +57,13 @@ class RetrieverTest < ActiveSupport::TestCase
   end
 
   test "hybrid results carry a cosine distance for every chunk" do
-    results = Retriever.new(embedder: FakeEmbedder.new(axis(0)), strategy: "test", mode: "hybrid",
-                            common_term_cutoff: 0.5)
-                       .call("Gibt es ein Pfandrecht?", k: 3)
+    results = retriever(mode: "hybrid", common_term_cutoff: 0.5).call("Gibt es ein Pfandrecht?", k: 3)
     pfandrecht = results.find { |r| r.chunk.paragraph == "§ 3" }
     assert_in_delta 1.0, pfandrecht.distance, 1e-6
   end
 
   test "terms found in most chunks count as common and are left out of the keyword search" do
-    retriever = Retriever.new(embedder: FakeEmbedder.new(axis(0)), strategy: "test", common_term_cutoff: 0.5)
-    common = retriever.send(:common_terms)
+    common = retriever(common_term_cutoff: 0.5).send(:common_terms)
 
     assert_includes common, "miet"          # Mieter/Miete: in all three chunks
     assert_not_includes common, "pfandrecht" # only in § 3
@@ -79,15 +81,20 @@ class RetrieverTest < ActiveSupport::TestCase
 
   test "with a reranker, more candidates are fetched and the reranker picks the top k" do
     reranker = FakeReranker.new
-    found = Retriever.new(embedder: FakeEmbedder.new(axis(0)), strategy: "test", mode: "vector",
-                          candidates: 30, reranker: reranker)
-                     .call("Pfandrecht?", k: 1)
+    found = retriever(rerank_candidates: 30, reranker: reranker).call("Pfandrecht?", k: 1)
 
     assert_equal 3, reranker.received # all three chunks, not just k
     assert_equal [ "§ 3" ], found.map { |r| r.chunk.paragraph }
   end
 
+  test "the rerank candidate count does not shrink hybrid search without reranking" do
+    # With a pool of only one vector candidate, § 2 (neither closest nor a
+    # keyword match) would drop out; hybrid search keeps its own pool size.
+    found = search("hybrid", "Gibt es ein Pfandrecht?", k: 3, rerank_candidates: 1)
+    assert_equal [ "§ 1", "§ 2", "§ 3" ], found.sort
+  end
+
   test "unknown modes are rejected" do
-    assert_raises(ArgumentError) { Retriever.new(embedder: FakeEmbedder.new(axis(0)), mode: "magic") }
+    assert_raises(ArgumentError) { retriever(mode: "magic") }
   end
 end

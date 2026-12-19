@@ -19,6 +19,13 @@ class RerankerTest < ActiveSupport::TestCase
     assert_equal %w[c a b], Reranker.reorder(%w[a b c d], [ 3 ], 3)
   end
 
+  test "network failures fall back to the original order instead of raising" do
+    reranker = Reranker.new(logger: Logger.new(nil))
+    def reranker.ask(*) = raise(Faraday::TimeoutError, "timeout")
+
+    assert_equal %w[a b], reranker.call("Frage?", %w[a b c], k: 2)
+  end
+
   test "reorder without a usable order keeps the original order" do
     assert_equal %w[a b], Reranker.reorder(%w[a b c], [], 2)
   end
