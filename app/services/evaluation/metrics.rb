@@ -10,6 +10,13 @@ module Evaluation
       normalize_all(retrieved.first(k)).any? { |p| wanted.include?(p) } ? 1.0 : 0.0
     end
 
+    # 1.0 only if every expected paragraph is among the first k results
+    # (for questions whose answer needs several paragraphs)
+    def all_at_k(expected, retrieved, k)
+      found = normalize_all(retrieved.first(k))
+      normalize_all(expected).all? { |p| found.include?(p) } ? 1.0 : 0.0
+    end
+
     # 1 / rank of the first relevant result (0.0 if none was found)
     def reciprocal_rank(expected, retrieved)
       wanted = normalize_all(expected)

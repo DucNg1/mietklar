@@ -14,6 +14,11 @@ class EvaluationTest < ActiveSupport::TestCase
     assert_equal 0.0, M.reciprocal_rank([ "§ 551" ], [ "§ 535" ])
   end
 
+  test "all@k needs every expected paragraph in the top k" do
+    assert_equal 1.0, M.all_at_k([ "§ 558", "§ 561" ], [ "§ 561", "§ 535", "§ 558" ], 3)
+    assert_equal 0.0, M.all_at_k([ "§ 558", "§ 561" ], [ "§ 561", "§ 535", "§ 558" ], 2)
+  end
+
   test "suffixes stay distinct: § 573 is not § 573c" do
     assert_equal 0.0, M.hit_at_k([ "§ 573" ], [ "§ 573c" ], 5)
   end
