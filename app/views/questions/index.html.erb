@@ -1,13 +1,13 @@
-<% content_for :title, @question.present? ? "#{@question} – Mietrecht-Assistent" : "Mietrecht-Assistent" %>
+<% content_for :title, @question.present? ? "#{@question} – #{t(".title")}" : t(".title") %>
 
 <div class="app">
   <header class="topbar">
     <div class="container topbar__inner">
-      <%= link_to root_path, class: "brand", "aria-label": "Mietrecht-Assistent, Startseite" do %>
+      <%= link_to root_path, class: "brand", "aria-label": t(".home_label") do %>
         <%= brand_logo(css_class: "logo brand__logo") %>
         <span class="brand__text">
-          <span class="brand__name">Mietrecht-Assistent</span>
-          <span class="brand__scope">Wohnraummietrecht · BGB §§ 535–580a</span>
+          <span class="brand__name"><%= t(".title") %></span>
+          <span class="brand__scope"><%= t(".brand_scope") %></span>
         </span>
       <% end %>
 
@@ -15,7 +15,17 @@
         <div class="topbar__search"><%= render "ask_form", question: "", size: :compact %></div>
       <% end %>
 
-      <span class="topbar__note">Keine Rechtsberatung</span>
+      <span class="topbar__note"><%= t(".note") %></span>
+
+      <% other = I18n.locale == :en ? :de : :en %>
+      <%= link_to root_path(q: @question.presence, locale: (other unless other == I18n.default_locale)),
+            class: "lang-switch", hreflang: other, lang: other,
+            title: t(".switch_language"), "aria-label": t(".switch_language") do %>
+        <svg class="lang-switch__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>
+        </svg>
+        <span><%= other.to_s.upcase %></span>
+      <% end %>
     </div>
   </header>
 
@@ -24,29 +34,24 @@
       <section class="hero" aria-labelledby="slogan">
         <div class="container hero__inner">
           <div class="hero__copy">
-            <p class="eyebrow">Wohnraummietrecht nach dem BGB</p>
-            <h1 id="slogan" class="hero__title">Mietrecht verstehen. <span>Paragraph für Paragraph.</span></h1>
-            <p class="hero__lead">
-              Stellen Sie Ihre Frage in eigenen Worten. Die Antwort stützt sich ausschließlich auf
-              die §§ 535–580a BGB und nennt zu jeder Aussage die Vorschrift, aus der sie stammt.
-            </p>
+            <p class="eyebrow"><%= t(".eyebrow") %></p>
+            <h1 id="slogan" class="hero__title"><%= t(".slogan") %> <span><%= t(".slogan_accent") %></span></h1>
+            <p class="hero__lead"><%= t(".lead") %></p>
 
             <%= render "ask_form", question: @question, size: :large %>
 
             <ul class="facts">
-              <li>Grundlage: Wohnraummietrecht, §§ 535–580a BGB</li>
-              <li>Jede Aussage mit Fundstelle belegt</li>
-              <li>Keine Antwort ohne Rechtsgrundlage</li>
+              <% t(".facts").each do |fact| %>
+                <li><%= fact %></li>
+              <% end %>
             </ul>
           </div>
 
-          <figure class="preview" aria-label="Beispiel einer Antwort">
-            <figcaption class="preview__label">Beispiel</figcaption>
-            <p class="preview__question">Wie hoch darf die Mietkaution maximal sein?</p>
+          <figure class="preview" aria-label="<%= t(".preview_aria") %>">
+            <figcaption class="preview__label"><%= t(".preview_label") %></figcaption>
+            <p class="preview__question"><%= t(".preview_question") %></p>
             <p class="preview__answer">
-              Höchstens drei Monatsmieten, berechnet ohne die als Pauschale oder Vorauszahlung
-              ausgewiesenen Betriebskosten. Sie dürfen die Kaution in drei gleichen monatlichen
-              Raten zahlen. <span class="cite">§ 551 Abs. 1, 2 BGB</span>
+              <%= t(".preview_answer") %> <span class="cite">§ 551 Abs. 1, 2 BGB</span>
             </p>
             <div class="preview__source">
               <span class="preview__citation">§ 551 BGB</span>
@@ -59,8 +64,8 @@
       <section class="section" aria-labelledby="topics-title">
         <div class="container">
           <div class="section__head">
-            <h2 id="topics-title" class="section__title">Häufige Themen</h2>
-            <p class="section__text">Beispielfragen zum Einstieg, mit einem Klick beantwortet.</p>
+            <h2 id="topics-title" class="section__title"><%= t(".topics_title") %></h2>
+            <p class="section__text"><%= t(".topics_text") %></p>
           </div>
 
           <div class="topics">
@@ -89,24 +94,16 @@
       <section class="section section--muted" aria-labelledby="method-title">
         <div class="container">
           <div class="section__head">
-            <h2 id="method-title" class="section__title">So entsteht eine Antwort</h2>
+            <h2 id="method-title" class="section__title"><%= t(".method_title") %></h2>
           </div>
           <ol class="steps">
-            <li class="step">
-              <span class="step__number">1</span>
-              <h3 class="step__title">Frage in eigenen Worten</h3>
-              <p>Sie beschreiben Ihre Situation so, wie Sie sie erleben, ohne juristische Fachbegriffe.</p>
-            </li>
-            <li class="step">
-              <span class="step__number">2</span>
-              <h3 class="step__title">Passende Vorschriften finden</h3>
-              <p>Die Suche wählt aus dem Gesetzestext die Paragraphen, die Ihre Frage regeln.</p>
-            </li>
-            <li class="step">
-              <span class="step__number">3</span>
-              <h3 class="step__title">Antwort mit Fundstellen</h3>
-              <p>Die Antwort nennt zu jeder Aussage die Vorschrift. Regelt das Gesetz die Frage nicht, sagt sie das.</p>
-            </li>
+            <% t(".steps").each.with_index(1) do |step, number| %>
+              <li class="step">
+                <span class="step__number"><%= number %></span>
+                <h3 class="step__title"><%= step[:title] %></h3>
+                <p><%= step[:text] %></p>
+              </li>
+            <% end %>
           </ol>
         </div>
       </section>
@@ -115,33 +112,30 @@
     <main id="main" class="container result">
       <% if @error %>
         <div class="notice notice--error" role="alert">
-          <strong>Die Anfrage ist fehlgeschlagen.</strong>
+          <strong><%= t(".error_title") %></strong>
           <p><%= @error %></p>
-          <p><%= link_to "Erneut versuchen", root_path(q: @question) %></p>
+          <p><%= link_to t(".retry"), root_path(q: @question) %></p>
         </div>
       <% elsif @answer %>
         <% sources = law_sources(@answer) %>
         <% cited = sources.select(&:cited) %>
 
         <article class="memo" aria-labelledby="question">
-          <p class="eyebrow">Ihre Frage</p>
+          <p class="eyebrow"><%= t(".your_question") %></p>
           <h1 id="question" class="memo__question"><%= @question %></h1>
 
           <% if @answer.refused %>
             <div class="notice notice--info">
-              <strong>Dazu habe ich in den geprüften Vorschriften keine Antwort gefunden.</strong>
-              <p>
-                Antworten stützen sich nur auf das Wohnraummietrecht (§§ 535–580a BGB). Formulieren
-                Sie die Frage konkreter oder wählen Sie ein <%= link_to "Thema auf der Startseite", root_path %>.
-              </p>
+              <strong><%= t(".refused_title") %></strong>
+              <p><%= t(".refused_text_html", link: link_to(t(".refused_link"), root_path)) %></p>
             </div>
           <% else %>
             <p class="memo__basis">
-              Rechtsgrundlage:
+              <%= t(".basis") %>
               <% if cited.any? %>
                 <%= safe_join(cited.map { |s| link_to(s.citation, "##{s.anchor}", class: "memo__basis-link") }, ", ") %>
               <% else %>
-                keine Fundstelle angegeben
+                <%= t(".no_basis") %>
               <% end %>
             </p>
 
@@ -150,17 +144,14 @@
             </div>
           <% end %>
 
-          <footer class="memo__footer">
-            Automatisch aus dem Gesetzestext erstellt. Keine Rechtsberatung: Für Ihren Einzelfall
-            wenden Sie sich an einen Mieterverein oder eine Anwältin bzw. einen Anwalt.
-          </footer>
+          <footer class="memo__footer"><%= t(".memo_footer") %></footer>
         </article>
 
         <% if sources.any? %>
           <aside class="sources" aria-labelledby="sources-title">
             <div class="sources__head">
-              <h2 id="sources-title" class="sources__title">Rechtsgrundlagen</h2>
-              <span class="sources__count"><%= cited.size %> zitiert · <%= sources.size %> geprüft</span>
+              <h2 id="sources-title" class="sources__title"><%= t(".sources_title") %></h2>
+              <span class="sources__count"><%= t(".sources_count", cited: cited.size, checked: sources.size) %></span>
             </div>
 
             <ul class="sources__list">
@@ -173,11 +164,11 @@
                         <span class="source__title"><%= source.title %></span>
                       </span>
                       <span class="tag <%= source.cited ? "tag--cited" : "tag--checked" %>">
-                        <%= source.cited ? "zitiert" : "geprüft" %>
+                        <%= source.cited ? t(".tag_cited") : t(".tag_checked") %>
                       </span>
                       <svg class="source__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
                     </summary>
-                    <div class="source__text">
+                    <div class="source__text" lang="de">
                       <% source.contents.each do |content| %>
                         <%= simple_format(content) %>
                       <% end %>
@@ -188,7 +179,8 @@
             </ul>
 
             <p class="sources__origin">
-              Wortlaut: <a href="https://www.gesetze-im-internet.de/bgb/" rel="noopener">gesetze-im-internet.de</a>
+              <% if t(".law_language").present? %><%= t(".law_language") %><br><% end %>
+              <%= t(".wording") %> <a href="https://www.gesetze-im-internet.de/bgb/" rel="noopener">gesetze-im-internet.de</a>
             </p>
           </aside>
         <% end %>
@@ -198,11 +190,8 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p>
-        <strong>Mietrecht-Assistent</strong> · Lernprojekt. Antworten werden automatisch erzeugt
-        und können Fehler enthalten; sie ersetzen keine Rechtsberatung.
-      </p>
-      <p>Gesetzestext: <a href="https://www.gesetze-im-internet.de/bgb/" rel="noopener">BGB, gesetze-im-internet.de</a></p>
+      <p><%= t(".footer_html") %></p>
+      <p><%= t(".footer_source") %> <a href="https://www.gesetze-im-internet.de/bgb/" rel="noopener">BGB, gesetze-im-internet.de</a></p>
     </div>
   </footer>
 </div>

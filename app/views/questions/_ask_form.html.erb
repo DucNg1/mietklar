@@ -1,11 +1,13 @@
 <%# size: :large (start page) or :compact (header on the answer page) %>
 <%= form_with url: root_path, method: :get, class: "ask ask--#{size}", role: "search" do |f| %>
-  <%= f.label :q, "Ihre Frage zum Mietrecht", class: "visually-hidden" %>
+  <%= f.label :q, t(".label"), class: "visually-hidden" %>
+  <%# A GET form drops the action URL's query string, so the language travels as a field. %>
+  <%= hidden_field_tag :locale, I18n.locale, id: nil unless I18n.locale == I18n.default_locale %>
   <svg class="ask__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   <%= f.text_field :q, value: question, class: "ask__input",
-        placeholder: size == :large ? "z. B.: Wie hoch darf die Kaution sein?" : "Neue Frage stellen …",
+        placeholder: t(size == :large ? ".placeholder_large" : ".placeholder_compact"),
         autocomplete: "off", autofocus: size == :large, maxlength: 500 %>
-  <%= f.button name: nil, class: "ask__submit", data: { turbo_submits_with: size == :large ? "Wird geprüft …" : "…" } do %>
-    <%= size == :large ? "Frage stellen" : "Fragen" %>
+  <%= f.button name: nil, class: "ask__submit", data: { turbo_submits_with: size == :large ? t(".submitting") : "…" } do %>
+    <%= t(size == :large ? ".submit_large" : ".submit_compact") %>
   <% end %>
 <% end %>

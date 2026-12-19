@@ -1,31 +1,97 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  questions:
+    index:
+      title: "Tenancy Law Assistant"
+      home_label: "Tenancy Law Assistant, home page"
+      brand_scope: "German residential tenancy law · BGB §§ 535–580a"
+      note: "Not legal advice"
+      switch_language: "Auf Deutsch wechseln"
+      eyebrow: "German residential tenancy law (BGB)"
+      slogan: "Understand tenancy law."
+      slogan_accent: "Section by section."
+      lead: >-
+        Ask your question in your own words. The answer relies only on §§ 535–580a of the
+        German Civil Code (BGB) and cites the provision behind every statement.
+      facts:
+        - "Based on German tenancy law, §§ 535–580a BGB"
+        - "Every statement cites its source"
+        - "No answer without a legal basis"
+      preview_aria: "Example answer"
+      preview_label: "Example"
+      preview_question: "What is the maximum security deposit?"
+      preview_answer: >-
+        At most three months' rent, calculated without operating costs charged as a flat
+        rate or advance payment. You may pay the deposit in three equal monthly
+        instalments.
+      topics_title: "Common topics"
+      topics_text: "Example questions to get started, answered with one click."
+      method_title: "How an answer is produced"
+      steps:
+        - title: "Ask in your own words"
+          text: "Describe your situation as you experience it, no legal terminology needed."
+        - title: "Find the relevant provisions"
+          text: "The search selects the sections of the law that govern your question."
+        - title: "Answer with citations"
+          text: "The answer cites the provision behind every statement. If the law does not cover the question, it says so."
+      error: "The AI request failed: %{message}"
+      error_title: "The request failed."
+      retry: "Try again"
+      your_question: "Your question"
+      refused_title: "I could not find an answer in the provisions checked."
+      refused_text_html: >-
+        Answers rely only on German residential tenancy law (§§ 535–580a BGB). Try asking
+        more specifically, or pick a %{link}.
+      refused_link: "topic on the home page"
+      basis: "Legal basis:"
+      no_basis: "no source cited"
+      memo_footer: >-
+        Generated automatically from the text of the law. Not legal advice: for your
+        individual case, contact a tenants' association or a lawyer.
+      sources_title: "Legal sources"
+      sources_count: "%{cited} cited · %{checked} checked"
+      tag_cited: "cited"
+      tag_checked: "checked"
+      law_language: "Quoted in the official German wording."
+      wording: "Official text:"
+      footer_html: >-
+        <strong>Tenancy Law Assistant</strong> · Learning project. Answers are generated
+        automatically and may contain errors; they are not legal advice.
+      footer_source: "Text of the law:"
+    ask_form:
+      label: "Your question about tenancy law"
+      placeholder_large: "e.g.: What is the maximum deposit?"
+      placeholder_compact: "Ask a new question …"
+      submit_large: "Ask"
+      submit_compact: "Ask"
+      submitting: "Checking …"
+    topics:
+      - title: "Deposit"
+        scope: "§ 551"
+        questions:
+          - "What is the maximum security deposit?"
+          - "Do I have to pay the deposit all at once?"
+      - title: "Termination"
+        scope: "§§ 568–576"
+        questions:
+          - "How much notice do I have to give as a tenant?"
+          - "Can my landlord terminate my lease for personal use?"
+      - title: "Rent level"
+        scope: "§§ 556d–561"
+        questions:
+          - "How much can my rent be increased?"
+          - "Does the rent cap apply to new buildings?"
+      - title: "Defects"
+        scope: "§§ 536–536d"
+        questions:
+          - "The heating has failed. Can I reduce the rent?"
+          - "Do I have to report mould to my landlord?"
+      - title: "Operating costs"
+        scope: "§§ 556–560"
+        questions:
+          - "When must I receive the operating cost statement?"
+          - "How are operating costs split between tenants?"
+      - title: "Modernisation"
+        scope: "§§ 554–559"
+        questions:
+          - "Am I allowed to install a balcony solar panel?"
+          - "How much of the modernisation costs can the landlord pass on?"

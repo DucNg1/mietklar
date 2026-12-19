@@ -22,6 +22,10 @@ module MietrechtRag
     # in config/environments, which are processed later.
     #
     # config.time_zone = "Central Time (US & Canada)"
+
+    # Interface languages: German (default) and English, chosen via ?locale=en
+    config.i18n.default_locale = :de
+    config.i18n.available_locales = %i[de en]
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end

@@ -1,32 +1,4 @@
 module QuestionsHelper
-  # Topics on the start page, each with example questions (links to ?q=...).
-  TOPICS = [
-    { title: "Kaution", scope: "§ 551", questions: [
-      "Wie hoch darf die Mietkaution maximal sein?",
-      "Muss ich die Kaution auf einmal bezahlen?"
-    ] },
-    { title: "Kündigung", scope: "§§ 568–576", questions: [
-      "Mit welcher Frist kann ich als Mieter kündigen?",
-      "Darf mein Vermieter wegen Eigenbedarf kündigen?"
-    ] },
-    { title: "Miethöhe", scope: "§§ 556d–561", questions: [
-      "Um wie viel darf meine Miete steigen?",
-      "Gilt die Mietpreisbremse auch für Neubauten?"
-    ] },
-    { title: "Mängel", scope: "§§ 536–536d", questions: [
-      "Die Heizung ist ausgefallen. Darf ich die Miete mindern?",
-      "Muss ich Schimmel dem Vermieter melden?"
-    ] },
-    { title: "Nebenkosten", scope: "§§ 556–560", questions: [
-      "Bis wann muss die Nebenkostenabrechnung kommen?",
-      "Wie werden die Nebenkosten verteilt?"
-    ] },
-    { title: "Modernisierung", scope: "§§ 554–559", questions: [
-      "Darf ich ein Balkonkraftwerk anbringen?",
-      "Wie viel der Modernisierungskosten darf der Vermieter umlegen?"
-    ] }
-  ].freeze
-
   # A bracketed citation like "[§ 551 BGB]" or "[§ 555b Nr. 1 BGB; § 536 Abs. 1a BGB]".
   # No angle brackets inside, so it never spans HTML tags.
   CITATION = /\[(§[^\[\]<>]{1,120}?)\]/
@@ -38,8 +10,9 @@ module QuestionsHelper
     def anchor = "quelle-#{number}"
   end
 
+  # Topics on the start page with example questions (links to ?q=...), in the current language.
   def topics
-    TOPICS
+    t("questions.topics")
   end
 
   # Paragraph numbers the answer cites, in order of first mention ("551", "573c").
