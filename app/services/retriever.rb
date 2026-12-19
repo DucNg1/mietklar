@@ -17,10 +17,14 @@ class Retriever
   # RRF constant from Cormack et al. (2009); damps the influence of top ranks.
   RRF_K = 60
 
+  # Candidates per list (vector and full text) that hybrid search fuses.
+  HYBRID_POOL = 30
+
   def initialize(embedder: Embedder.new,
                  strategy: Rails.configuration.x.rag.chunk_strategy,
                  mode: Rails.configuration.x.rag.search_mode,
-                 candidates: Rails.configuration.x.rag.rerank_candidates,
+                 hybrid_pool: HYBRID_POOL,
+                 rerank_candidates: Rails.configuration.x.rag.rerank_candidates,
                  common_term_cutoff: 0.25,
                  rerank: Rails.configuration.x.rag.rerank,
                  reranker: nil)
@@ -29,14 +33,15 @@ class Retriever
     @embedder = embedder
     @strategy = strategy
     @mode = mode
-    @candidates = candidates
+    @hybrid_pool = hybrid_pool
+    @rerank_candidates = rerank_candidates
     @common_term_cutoff = common_term_cutoff
     @reranker = reranker || (Reranker.new if rerank)
   end
 
   def call(question, k: Rails.configuration.x.rag.top_k)
     vector = @embedder.embed_one(question)
-    limit = @reranker ? [ @candidates, k ].max : k
+    limit = @reranker ? [ @rerank_candidates, k ].max : k
     results = @mode == "vector" ? vector_search(vector, limit) : hybrid_search(question, vector, limit)
     @reranker ? @reranker.call(question, results, k: k) : results
   end
@@ -64,7 +69,7 @@ class Retriever
   end
 
   def hybrid_search(question, vector, k)
-    semantic = vector_search(vector, @candidates)
+    semantic = vector_search(vector, @hybrid_pool)
     lexical_ids = keyword_ids(question)
 
     ids = self.class.fuse([ semantic.map { |r| r.chunk.id }, lexical_ids ]).first(k)
@@ -88,7 +93,7 @@ class Retriever
     tsquery = Chunk.sanitize_sql_array([ "to_tsquery('simple', ?)", query ])
     scope.where("searchable @@ #{tsquery}")
          .order(Arel.sql("ts_rank_cd(searchable, #{tsquery}) DESC, id"))
-         .limit(@candidates)
+         .limit(@hybrid_pool)
          .pluck(:id)
   end
 

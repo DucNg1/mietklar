@@ -15,6 +15,10 @@ class Reranker
     zum Beispiel [4, 1, 12]. Nenne die 10 relevantesten Auszüge.
   PROMPT
 
+  # API errors (RubyLLM::Error) plus network failures, which RubyLLM does not
+  # wrap: connection errors and timeouts arrive as Faraday or Timeout errors.
+  FAILURES = [ RubyLLM::Error, Faraday::Error, Timeout::Error ].freeze
+
   def initialize(model: ENV["RERANK_MODEL"].presence || ENV["LLM_MODEL"].presence, logger: Rails.logger)
     @model = model
     @logger = logger
@@ -35,7 +39,7 @@ class Reranker
                    "(Frage: #{question.inspect}, Antwort: #{reply.to_s.first(200).inspect})")
     end
     self.class.reorder(results, order, k)
-  rescue RubyLLM::Error => e
+  rescue *FAILURES => e
     @logger.warn("Reranker: #{e.class}: #{e.message}, behalte Vektor-Reihenfolge")
     results.first(k)
   end
