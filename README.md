@@ -75,10 +75,12 @@ Jeder Lauf speichert die Details unter `eval/results/`.
 
 | Variante | Hit@5 | MRR | Ablehnung korrekt | Faithfulness | Correctness | Ø Latenz (s) |
 |---|---|---|---|---|---|---|
-| Baseline: paragraph, k=5 (68 Fragen, nur Retrieval) | 0.87 | 0.68 | – | – | – | 0.25 |
-| _fixed (500 Zeichen), k=5_ | | | | | | |
+| Baseline: paragraph, k=5 | 0.87 | 0.68 | 1.00 | 1.00 | 0.91 | 3.06 |
+| fixed (500 Zeichen), k=5 (nur Retrieval) | 0.85 | 0.72 | – | – | – | 0.24 |
 | _+ Hybrid Search_ | | | | | | |
 | _+ Reranker_ | | | | | | |
+
+Stand 2026-12-19, 68 Fragen (60 beantwortbar, 8 fachfremd). Antworten und Judge: Standardmodell von RubyLLM (`gpt-6.1-sol`), Embeddings `text-embedding-3-small`. Faithfulness und Correctness beziehen sich nur auf die 53 beantworteten Fragen; 7 beantwortbare Fragen (11,7 %) wurden fälschlich abgelehnt, alle, weil der richtige Paragraph nicht unter den Top-5 war. Da dasselbe Modell antwortet und bewertet, sind die Judge-Werte eher optimistisch.
 
 ## Projektstruktur
 
