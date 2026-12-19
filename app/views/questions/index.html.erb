@@ -1,45 +1,117 @@
-<style>
-  .rag { max-width: 760px; margin: 3rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.5; color: #1f2328; }
-  .rag h1 { font-size: 1.75rem; margin-bottom: .25rem; }
-  .rag .hint { color: #59636e; margin-top: 0; }
-  .rag form { display: flex; gap: .5rem; margin: 1.5rem 0; }
-  .rag input[type=text] { flex: 1; padding: .7rem .9rem; font-size: 1rem; border: 1px solid #d1d9e0; border-radius: 8px; }
-  .rag button { padding: .7rem 1.2rem; font-size: 1rem; border: 0; border-radius: 8px; background: #1f6feb; color: #fff; cursor: pointer; }
-  .rag .answer { background: #f6f8fa; border-radius: 8px; padding: 1rem 1.25rem; }
-  .rag .error { background: #ffebe9; border-radius: 8px; padding: 1rem 1.25rem; }
-  .rag details { border-bottom: 1px solid #d1d9e0; padding: .5rem 0; }
-  .rag summary { cursor: pointer; }
-  .rag .distance { color: #59636e; font-size: .85rem; }
-  .rag footer { margin-top: 2rem; color: #59636e; font-size: .85rem; }
-</style>
+<% content_for :title, @question.present? ? "#{@question} – Mietrecht-Assistent" : "Mietrecht-Assistent" %>
 
-<main class="rag">
-  <h1>Mietrecht-Assistent</h1>
-  <p class="hint">Fragen zum Wohnraummietrecht (§§ 535–580a BGB), beantwortet mit Quellenangabe.</p>
+<div class="page">
+  <header class="masthead">
+    <div class="masthead__inner">
+      <%= link_to root_path, class: "brand", "aria-label": "Mietrecht-Assistent, Startseite" do %>
+        <%= brand_logo(css_class: "logo brand__logo") %>
+        <span class="brand__name">Mietrecht<span class="brand__suffix">Assistent</span></span>
+      <% end %>
+      <span class="masthead__scope">BGB §§ 535–580a</span>
+    </div>
+  </header>
 
-  <%= form_with url: root_path, method: :get, local: true do |f| %>
-    <%= f.text_field :q, value: @question, placeholder: "z. B. Wie hoch darf die Kaution sein?", autofocus: true %>
-    <%= f.submit "Fragen", name: nil %>
-  <% end %>
+  <% if @question.blank? %>
+    <section class="banner" aria-labelledby="slogan">
+      <div class="banner__inner">
+        <p class="banner__eyebrow">Wohnraummietrecht nach dem BGB</p>
+        <h1 id="slogan" class="banner__slogan">
+          Mietrecht verstehen.
+          <em>Paragraph für Paragraph.</em>
+        </h1>
+        <p class="banner__lead">
+          Stellen Sie Ihre Frage in eigenen Worten. Die Antwort stützt sich ausschließlich
+          auf das Gesetz und nennt die Paragraphen, aus denen sie stammt.
+        </p>
 
-  <% if @error %>
-    <div class="error"><%= @error %></div>
-  <% elsif @answer %>
-    <section class="answer">
-      <%= simple_format(@answer.text) %>
+        <%= render "ask_form", question: @question %>
+
+        <div class="examples">
+          <span class="examples__label">Beispiele</span>
+          <ul class="examples__list">
+            <% example_questions.each do |example| %>
+              <li><%= link_to example, root_path(q: example), class: "chip" %></li>
+            <% end %>
+          </ul>
+        </div>
+
+        <ul class="banner__points">
+          <li>Nur aus dem Gesetzestext</li>
+          <li>Jede Aussage mit Paragraph belegt</li>
+          <li>Sagt ehrlich, wenn es keine Antwort gibt</li>
+        </ul>
+      </div>
+      <span class="banner__watermark" aria-hidden="true">§</span>
+      <%= render "skyline" %>
     </section>
-
-    <h2>Quellen</h2>
-    <% @answer.sources.each do |result| %>
-      <details>
-        <summary>
-          <strong><%= result.chunk.citation %></strong> – <%= result.chunk.title %>
-          <span class="distance">(Distanz <%= result.distance.round(3) %>)</span>
-        </summary>
-        <%= simple_format(result.chunk.content) %>
-      </details>
-    <% end %>
   <% end %>
 
-  <footer>Lernprojekt, keine Rechtsberatung. Quelle: gesetze-im-internet.de</footer>
-</main>
+  <main class="content">
+    <% if @question.present? %>
+      <section class="hero hero--compact">
+        <%= render "ask_form", question: @question %>
+      </section>
+    <% end %>
+
+    <% if @error %>
+      <div class="notice notice--error" role="alert">
+        <strong class="notice__title">Anfrage fehlgeschlagen</strong>
+        <p><%= @error %></p>
+      </div>
+    <% elsif @answer %>
+      <article class="answer <%= "answer--refused" if @answer.refused %>">
+        <header class="answer__header">
+          <p class="eyebrow">Ihre Frage</p>
+          <h1 class="answer__question"><%= @question %></h1>
+        </header>
+
+        <div class="answer__body">
+          <% if @answer.refused %>
+            <p class="answer__badge">Keine Grundlage gefunden</p>
+          <% end %>
+          <%= render_answer(@answer.text, @answer.sources) %>
+        </div>
+      </article>
+
+      <% if @answer.sources.any? %>
+        <section class="sources" aria-labelledby="sources-title">
+          <div class="sources__header">
+            <h2 id="sources-title" class="sources__title">Herangezogene Vorschriften</h2>
+            <span class="sources__count"><%= @answer.sources.size %> Treffer</span>
+          </div>
+
+          <ol class="sources__list">
+            <% @answer.sources.each_with_index do |result, i| %>
+              <li id="<%= source_anchor(i) %>">
+                <details class="source">
+                  <summary class="source__summary">
+                    <span class="source__index"><%= i + 1 %></span>
+                    <span class="source__heading">
+                      <span class="source__citation"><%= result.chunk.citation %></span>
+                      <span class="source__title"><%= result.chunk.title %></span>
+                    </span>
+                    <span class="source__score" title="Kosinus-Distanz <%= result.distance.round(3) %>">
+                      <span class="meter" style="--value: <%= similarity_percent(result.distance) %>%"></span>
+                      <%= similarity_percent(result.distance) %> %
+                    </span>
+                    <svg class="source__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </summary>
+                  <div class="source__content">
+                    <%= simple_format(result.chunk.content) %>
+                  </div>
+                </details>
+              </li>
+            <% end %>
+          </ol>
+        </section>
+      <% end %>
+    <% end %>
+  </main>
+
+  <footer class="colophon">
+    <p>
+      <strong>Keine Rechtsberatung.</strong> Lernprojekt; Antworten werden automatisch erzeugt und können Fehler enthalten.
+      Gesetzestext: <a href="https://www.gesetze-im-internet.de/bgb/" rel="noopener">gesetze-im-internet.de</a>
+    </p>
+  </footer>
+</div>

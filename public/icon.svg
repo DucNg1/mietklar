@@ -1,3 +1,6 @@
-<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="256" cy="256" r="256" fill="red"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <rect width="64" height="64" rx="14" fill="#1f4b7a"/>
+  <rect x="40" y="11" width="5" height="10" rx="1" fill="#fff"/>
+  <polygon points="32,8.5 54.5,27.5 51,31.5 32,15.5 13,31.5 9.5,27.5" fill="#fff"/>
+  <text x="32" y="56" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="35" font-weight="700" fill="#fff">§</text>
 </svg>

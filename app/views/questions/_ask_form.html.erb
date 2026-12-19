@@ -1,0 +1,9 @@
+<%= form_with url: root_path, method: :get, class: "ask", role: "search" do |f| %>
+  <%= f.label :q, "Ihre Frage", class: "visually-hidden" %>
+  <svg class="ask__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <%= f.text_field :q, value: question, class: "ask__input",
+        placeholder: "z. B. Wie hoch darf die Kaution sein?",
+        autocomplete: "off", autofocus: question.blank? %>
+  <%= f.button "Fragen", name: nil, class: "ask__submit",
+        data: { turbo_submits_with: "Wird beantwortet …" } %>
+<% end %>
