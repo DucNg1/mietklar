@@ -1,8 +1,8 @@
 de:
   questions:
     index:
-      title: "Mietrecht-Assistent"
-      home_label: "Mietrecht-Assistent, Startseite"
+      title: "Mietklar"
+      home_label: "Mietklar, Startseite"
       brand_scope: "Wohnraummietrecht · BGB §§ 535–580a"
       note: "Keine Rechtsberatung"
       switch_language: "Switch to English"
@@ -54,7 +54,7 @@ de:
       law_language: ""
       wording: "Wortlaut:"
       footer_html: >-
-        <strong>Mietrecht-Assistent</strong> · Lernprojekt. Antworten werden automatisch erzeugt
+        <strong>Mietklar</strong> · Lernprojekt. Antworten werden automatisch erzeugt
         und können Fehler enthalten; sie ersetzen keine Rechtsberatung.
       footer_source: "Gesetzestext:"
     ask_form:

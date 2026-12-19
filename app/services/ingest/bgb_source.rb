@@ -24,7 +24,7 @@ module Ingest
     private
 
     def download
-      zip_data = URI.open(URL, "User-Agent" => "mietrecht-rag", &:read)
+      zip_data = URI.open(URL, "User-Agent" => "mietklar", &:read)
       xml = nil
       Zip::File.open_buffer(StringIO.new(zip_data)) do |zip|
         entry = zip.glob("*.xml").first or raise "Keine XML-Datei im ZIP gefunden"

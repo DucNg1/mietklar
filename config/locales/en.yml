@@ -1,8 +1,8 @@
 en:
   questions:
     index:
-      title: "Tenancy Law Assistant"
-      home_label: "Tenancy Law Assistant, home page"
+      title: "Mietklar"
+      home_label: "Mietklar, home page"
       brand_scope: "German residential tenancy law · BGB §§ 535–580a"
       note: "Not legal advice"
       switch_language: "Auf Deutsch wechseln"
@@ -54,7 +54,7 @@ en:
       law_language: "Quoted in the official German wording."
       wording: "Official text:"
       footer_html: >-
-        <strong>Tenancy Law Assistant</strong> · Learning project. Answers are generated
+        <strong>Mietklar</strong> · Learning project. Answers are generated
         automatically and may contain errors; they are not legal advice.
       footer_source: "Text of the law:"
     ask_form:
