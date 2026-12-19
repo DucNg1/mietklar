@@ -23,7 +23,7 @@ class LocaleTest < ActionDispatch::IntegrationTest
     get "/"
 
     assert_select "html[lang=de]"
-    assert_select ".brand__name", "Mietrecht-Assistent"
+    assert_select ".brand__name", "Mietklar"
     assert_select "a.lang-switch[href=?]", "/?locale=en", text: /EN/
     assert_select "input[name=locale]", count: 0
   end
@@ -32,7 +32,7 @@ class LocaleTest < ActionDispatch::IntegrationTest
     get "/?locale=en"
 
     assert_select "html[lang=en]"
-    assert_select ".brand__name", "Tenancy Law Assistant"
+    assert_select ".brand__name", "Mietklar"
     assert_select "a.lang-switch[href=?]", "/", text: /DE/
     assert_select "input[type=hidden][name=locale][value=en]"
     assert_select "a.topic__link[href*='locale=en']"

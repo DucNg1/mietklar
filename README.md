@@ -1,4 +1,4 @@
-# Mietrecht-Assistent: RAG mit Evaluation
+# Mietklar: Mietrecht-RAG mit Evaluation
 
 Ein Frage-Antwort-System zum deutschen Wohnraummietrecht (§§ 535–580a BGB).
 Es beantwortet Fragen in Alltagssprache, **belegt jede Aussage mit dem Paragraphen**
