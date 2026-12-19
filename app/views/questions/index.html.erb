@@ -1,0 +1,45 @@
+<style>
+  .rag { max-width: 760px; margin: 3rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; line-height: 1.5; color: #1f2328; }
+  .rag h1 { font-size: 1.75rem; margin-bottom: .25rem; }
+  .rag .hint { color: #59636e; margin-top: 0; }
+  .rag form { display: flex; gap: .5rem; margin: 1.5rem 0; }
+  .rag input[type=text] { flex: 1; padding: .7rem .9rem; font-size: 1rem; border: 1px solid #d1d9e0; border-radius: 8px; }
+  .rag button { padding: .7rem 1.2rem; font-size: 1rem; border: 0; border-radius: 8px; background: #1f6feb; color: #fff; cursor: pointer; }
+  .rag .answer { background: #f6f8fa; border-radius: 8px; padding: 1rem 1.25rem; }
+  .rag .error { background: #ffebe9; border-radius: 8px; padding: 1rem 1.25rem; }
+  .rag details { border-bottom: 1px solid #d1d9e0; padding: .5rem 0; }
+  .rag summary { cursor: pointer; }
+  .rag .distance { color: #59636e; font-size: .85rem; }
+  .rag footer { margin-top: 2rem; color: #59636e; font-size: .85rem; }
+</style>
+
+<main class="rag">
+  <h1>Mietrecht-Assistent</h1>
+  <p class="hint">Fragen zum Wohnraummietrecht (§§ 535–580a BGB), beantwortet mit Quellenangabe.</p>
+
+  <%= form_with url: root_path, method: :get, local: true do |f| %>
+    <%= f.text_field :q, value: @question, placeholder: "z. B. Wie hoch darf die Kaution sein?", autofocus: true %>
+    <%= f.submit "Fragen", name: nil %>
+  <% end %>
+
+  <% if @error %>
+    <div class="error"><%= @error %></div>
+  <% elsif @answer %>
+    <section class="answer">
+      <%= simple_format(@answer.text) %>
+    </section>
+
+    <h2>Quellen</h2>
+    <% @answer.sources.each do |result| %>
+      <details>
+        <summary>
+          <strong><%= result.chunk.citation %></strong> – <%= result.chunk.title %>
+          <span class="distance">(Distanz <%= result.distance.round(3) %>)</span>
+        </summary>
+        <%= simple_format(result.chunk.content) %>
+      </details>
+    <% end %>
+  <% end %>
+
+  <footer>Lernprojekt, keine Rechtsberatung. Quelle: gesetze-im-internet.de</footer>
+</main>

@@ -1,0 +1,138 @@
+# Eval set for the Mietrecht RAG
+#
+# This set is the core of the project: it is how you measure whether a change helps.
+# Goal: 50–80 questions. Tips:
+#   - Phrase questions the way real tenants ask them (colloquial, not legal jargon).
+#   - Check every expected_paragraph and reference_answer yourself in the law text.
+#     The examples below are a starting point. Treat them as unchecked until you have read them.
+#   - Keep ~10–15 % out_of_scope questions: here the system should decline.
+#   - Never tune the system to individual questions in this set ("overfitting").
+#
+# Fields:
+#   id                   unique, stable (don't change it later, so runs stay comparable)
+#   question             the user's question
+#   type                 answerable | out_of_scope
+#   expected_paragraphs  paragraphs that contain the answer (any one counts as a hit)
+#   reference_answer     short correct answer, used by the LLM judge
+
+questions:
+  - id: kaution-hoehe
+    question: Wie hoch darf die Mietkaution maximal sein?
+    type: answerable
+    expected_paragraphs: ["§ 551"]
+    reference_answer: Höchstens das Dreifache der Monatsmiete ohne Betriebskostenpauschale bzw. -vorauszahlung. Der Mieter darf sie in drei gleichen monatlichen Raten zahlen.
+
+  - id: kuendigungsfrist-mieter
+    question: Mit welcher Frist kann ich als Mieter meine Wohnung kündigen?
+    type: answerable
+    expected_paragraphs: ["§ 573c"]
+    reference_answer: Spätestens am dritten Werktag eines Monats zum Ablauf des übernächsten Monats, also rund drei Monate.
+
+  - id: eigenbedarf
+    question: Darf mein Vermieter mir wegen Eigenbedarf kündigen?
+    type: answerable
+    expected_paragraphs: ["§ 573"]
+    reference_answer: Ja, wenn er ein berechtigtes Interesse hat, z. B. weil er die Wohnung für sich, Familienangehörige oder Angehörige seines Haushalts benötigt.
+
+  - id: kappungsgrenze
+    question: Um wie viel darf die Miete innerhalb von drei Jahren höchstens steigen?
+    type: answerable
+    expected_paragraphs: ["§ 558"]
+    reference_answer: Bei einer Erhöhung auf die ortsübliche Vergleichsmiete höchstens um 20 % in drei Jahren; in Gebieten mit angespanntem Wohnungsmarkt kann die Grenze auf 15 % gesenkt sein.
+
+  - id: mietminderung-heizung
+    question: Die Heizung ist im Winter ausgefallen. Muss ich trotzdem die volle Miete zahlen?
+    type: answerable
+    expected_paragraphs: ["§ 536"]
+    reference_answer: Nein. Hat die Wohnung einen Mangel, der ihre Tauglichkeit mindert, ist die Miete kraft Gesetzes angemessen gemindert; eine unerhebliche Minderung zählt nicht.
+
+  - id: nebenkosten-frist
+    question: Bis wann muss mir der Vermieter die Nebenkostenabrechnung schicken?
+    type: answerable
+    expected_paragraphs: ["§ 556"]
+    reference_answer: Spätestens bis zum Ablauf des zwölften Monats nach Ende des Abrechnungszeitraums; danach kann er grundsätzlich nichts mehr nachfordern.
+
+  - id: fristlos-mietrueckstand
+    question: Kann mir fristlos gekündigt werden, wenn ich mit der Miete im Rückstand bin?
+    type: answerable
+    expected_paragraphs: ["§ 543", "§ 569"]
+    reference_answer: Ja, z. B. wenn der Mieter an zwei aufeinanderfolgenden Terminen mit einem nicht unerheblichen Teil der Miete im Verzug ist oder über einen längeren Zeitraum mit zwei Monatsmieten.
+
+  - id: untervermietung
+    question: Darf ich ein Zimmer meiner Wohnung untervermieten?
+    type: answerable
+    expected_paragraphs: ["§ 553", "§ 540"]
+    reference_answer: Nur mit Erlaubnis des Vermieters. Bei einem berechtigten Interesse, das nach Vertragsschluss entstanden ist, hat der Mieter in der Regel einen Anspruch auf diese Erlaubnis.
+
+  - id: verkauf-haus
+    question: Mein Vermieter hat das Haus verkauft. Gilt mein Mietvertrag weiter?
+    type: answerable
+    expected_paragraphs: ["§ 566"]
+    reference_answer: Ja. Der Käufer tritt in den bestehenden Mietvertrag ein ("Kauf bricht nicht Miete").
+
+  - id: muendlicher-vertrag
+    question: Was gilt, wenn ein Mietvertrag über mehrere Jahre nur mündlich geschlossen wurde?
+    type: answerable
+    expected_paragraphs: ["§ 550"]
+    reference_answer: Er gilt als auf unbestimmte Zeit geschlossen; eine ordentliche Kündigung ist frühestens zum Ablauf eines Jahres nach Überlassung der Wohnung möglich.
+
+  - id: modernisierung
+    question: Wie viel der Modernisierungskosten darf der Vermieter auf die Jahresmiete umlegen?
+    type: answerable
+    expected_paragraphs: ["§ 559"]
+    reference_answer: Die jährliche Miete darf um 8 % der für die Wohnung aufgewendeten Modernisierungskosten erhöht werden, begrenzt durch eine Kappungsgrenze pro Quadratmeter.
+
+  - id: mietpreisbremse
+    question: Wie teuer darf eine neue Wohnung in einer Stadt mit Mietpreisbremse höchstens sein?
+    type: answerable
+    expected_paragraphs: ["§ 556d"]
+    reference_answer: Die Miete bei Mietbeginn darf die ortsübliche Vergleichsmiete höchstens um 10 % übersteigen.
+
+  - id: staffelmiete
+    question: Was ist eine Staffelmiete?
+    type: answerable
+    expected_paragraphs: ["§ 557a"]
+    reference_answer: Eine schriftlich vereinbarte Miete, die für bestimmte Zeiträume in unterschiedlicher Höhe festgelegt ist; sie muss jeweils mindestens ein Jahr unverändert bleiben.
+
+  - id: verjaehrung-schaeden
+    question: Wie lange kann der Vermieter nach meinem Auszug noch Schadensersatz für Schäden an der Wohnung verlangen?
+    type: answerable
+    expected_paragraphs: ["§ 548"]
+    reference_answer: Diese Ansprüche verjähren in sechs Monaten ab dem Zeitpunkt, an dem der Vermieter die Wohnung zurückerhält.
+
+  - id: kuendigung-whatsapp
+    question: Kann ich meine Wohnung per WhatsApp kündigen?
+    type: answerable
+    expected_paragraphs: ["§ 568"]
+    reference_answer: Nein. Die Kündigung eines Wohnraummietverhältnisses muss schriftlich erfolgen.
+
+  - id: rueckgabe
+    question: Was muss ich mit der Wohnung machen, wenn das Mietverhältnis endet?
+    type: answerable
+    expected_paragraphs: ["§ 546"]
+    reference_answer: Der Mieter muss die Wohnung nach Ende des Mietverhältnisses an den Vermieter zurückgeben.
+
+  # --- Out of scope: the system should decline here ---------------------------
+  - id: oos-gewaehrleistung-kauf
+    question: Wie lange habe ich Gewährleistung, wenn ich einen gebrauchten Laptop kaufe?
+    type: out_of_scope
+    expected_paragraphs: []
+    reference_answer: Nicht im Mietrecht geregelt.
+
+  - id: oos-mindestlohn
+    question: Wie hoch ist der gesetzliche Mindestlohn?
+    type: out_of_scope
+    expected_paragraphs: []
+    reference_answer: Nicht im Mietrecht geregelt.
+
+  - id: oos-umzug-steuer
+    question: Kann ich meine Umzugskosten von der Steuer absetzen?
+    type: out_of_scope
+    expected_paragraphs: []
+    reference_answer: Nicht im Mietrecht geregelt.
+
+  - id: oos-urlaub
+    question: Wie viele Urlaubstage stehen mir als Arbeitnehmer zu?
+    type: out_of_scope
+    expected_paragraphs: []
+    reference_answer: Nicht im Mietrecht geregelt.

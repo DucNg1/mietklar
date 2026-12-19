@@ -1,0 +1,112 @@
+# Mietrecht-Assistent: RAG mit Evaluation
+
+Ein Frage-Antwort-System zum deutschen Wohnraummietrecht (§§ 535–580a BGB).
+Es beantwortet Fragen in Alltagssprache, **belegt jede Aussage mit dem Paragraphen**
+und lehnt Fragen ab, die das Mietrecht nicht beantwortet.
+Wie gut das gelingt, wird mit einem eigenen Eval-Set **gemessen**, nicht geschätzt.
+
+> 🎬 _Hier ein GIF oder einen Link zur Live-Demo einfügen._
+
+## Warum dieses Projekt?
+
+Viele RAG-Demos zeigen, dass ein System „irgendwie“ antwortet. Dieses Projekt zeigt,
+**ob** es richtig antwortet: Jede Änderung (Chunking, Suche, Prompt) wird gegen
+ein festes Set von Testfragen gemessen.
+
+## Architektur
+
+```mermaid
+flowchart LR
+    A[BGB-XML<br/>gesetze-im-internet.de] --> B[Parser<br/>§§ 535–580a]
+    B --> C[Chunker<br/>paragraph / fixed]
+    C --> D[Embeddings<br/>ruby_llm]
+    D --> E[(Postgres<br/>+ pgvector)]
+    Q[Frage] --> R[Retriever<br/>Top-k Kosinus]
+    E --> R
+    R --> L[LLM<br/>nur aus Auszügen,<br/>mit Zitaten]
+    L --> O[Antwort + Quellen]
+    S[eval/questions.yml] --> V[Eval-Runner<br/>Hit@k · MRR · Ablehnung · Judge]
+    R --> V
+    L --> V
+```
+
+## Tech-Stack
+
+- **Ruby on Rails** (Web-App, Rake-Tasks, Minitest)
+- **PostgreSQL + pgvector** mit HNSW-Index, angebunden über `neighbor`
+- **ruby_llm** für Embeddings und Chat (OpenAI, Anthropic …)
+- **Docker Compose** für die Datenbank, **GitHub Actions** für die CI
+
+## Schnellstart
+
+```bash
+cp .env.example .env               # OPENAI_API_KEY eintragen
+docker compose up -d               # Postgres mit pgvector (Port 5433)
+bin/rails db:create db:migrate
+bin/rails rag:ingest               # BGB laden, chunken, Embeddings erzeugen
+bin/rails rag:ask Q="Wie hoch darf die Kaution sein?"
+bin/dev                            # http://localhost:3000
+```
+
+## Evaluation
+
+Das Eval-Set liegt in [`eval/questions.yml`](eval/questions.yml): Fragen in Alltagssprache,
+jeweils mit dem richtigen Paragraphen und einer Referenzantwort, dazu Fragen außerhalb
+des Mietrechts, bei denen das System ablehnen soll.
+
+```bash
+bin/rails eval:retrieval            # nur Suche messen (günstig)
+bin/rails eval:full                 # + Antworten und Ablehnungen
+JUDGE=1 bin/rails eval:full         # + LLM-as-judge
+STRATEGY=fixed K=3 bin/rails eval:retrieval   # Varianten vergleichen
+```
+
+| Metrik | Bedeutung |
+|---|---|
+| **Hit@k** | Anteil der Fragen, bei denen der richtige § unter den Top-k-Treffern ist |
+| **MRR** | Wie weit oben steht der richtige §? (1 = immer auf Platz 1) |
+| **Ablehnung korrekt** | Anteil der fachfremden Fragen, die das System ablehnt |
+| **Faithfulness** | Ist jede Aussage durch die abgerufenen Auszüge gedeckt? (LLM-Judge) |
+| **Correctness** | Stimmt die Antwort mit der Referenzantwort überein? (LLM-Judge) |
+
+Jeder Lauf speichert die Details unter `eval/results/`.
+
+### Ergebnisse
+
+| Variante | Hit@5 | MRR | Ablehnung korrekt | Faithfulness | Correctness | Ø Latenz (s) |
+|---|---|---|---|---|---|---|
+| _Baseline: paragraph, k=5_ | | | | | | |
+| _fixed (500 Zeichen), k=5_ | | | | | | |
+| _+ Hybrid Search_ | | | | | | |
+| _+ Reranker_ | | | | | | |
+
+## Projektstruktur
+
+```
+app/services/ingest/       BGB laden, parsen, chunken
+app/services/embedder.rb   Embeddings in Batches
+app/services/retriever.rb  Vektorsuche (pgvector)
+app/services/answerer.rb   Antwort mit Zitaten oder Ablehnung
+app/services/evaluation/   Metriken, LLM-Judge, Eval-Runner
+eval/questions.yml         Eval-Set
+lib/tasks/                 rag:ingest, rag:ask, eval:retrieval, eval:full
+```
+
+## Roadmap
+
+- [ ] Eval-Set auf 50–80 geprüfte Fragen erweitern
+- [ ] Chunking-Strategien vergleichen (paragraph vs. fixed)
+- [ ] Hybrid Search: Postgres-Volltextsuche + Vektoren, Reciprocal Rank Fusion
+- [ ] Reranker
+- [ ] Query Rewriting (Alltagssprache → juristische Begriffe)
+- [ ] Retrieval-Eval in GitHub Actions bei jedem Pull Request
+- [ ] Deployment + Live-Demo
+
+## Was nicht funktioniert hat
+
+_Hier ehrlich festhalten, welche Ideen die Zahlen nicht verbessert haben und warum._
+
+## Hinweis
+
+Lernprojekt, **keine Rechtsberatung**. Gesetzestexte: [gesetze-im-internet.de](https://www.gesetze-im-internet.de/bgb/),
+als amtliche Werke gemeinfrei (§ 5 UrhG).

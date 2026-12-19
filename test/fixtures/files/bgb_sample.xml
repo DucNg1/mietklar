@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shortened test sample in the gesetze-im-internet.de format -->
+<dokumente builddate="20261201000000" doknr="BJNR001950896">
+  <norm builddate="20261201000000" doknr="BJNR001950896BJNG000100377">
+    <metadaten>
+      <jurabk>BGB</jurabk>
+      <gliederungseinheit>
+        <gliederungsbez>Titel 5</gliederungsbez>
+        <gliederungstitel>Mietvertrag, Pachtvertrag</gliederungstitel>
+      </gliederungseinheit>
+    </metadaten>
+    <textdaten><text format="XML"><Content><P/></Content></text></textdaten>
+  </norm>
+  <norm builddate="20261201000000" doknr="BJNR001950896BJNE043302377">
+    <metadaten>
+      <jurabk>BGB</jurabk>
+      <enbez>§ 433</enbez>
+      <titel format="parat">Vertragstypische Pflichten beim Kaufvertrag</titel>
+    </metadaten>
+    <textdaten><text format="XML"><Content>
+      <P>(1) Durch den Kaufvertrag wird der Verkäufer einer Sache verpflichtet …</P>
+    </Content></text></textdaten>
+  </norm>
+  <norm builddate="20261201000000" doknr="BJNR001950896BJNE055102377">
+    <metadaten>
+      <jurabk>BGB</jurabk>
+      <enbez>§ 551</enbez>
+      <titel format="parat">Begrenzung und Anlage von Mietsicherheiten</titel>
+    </metadaten>
+    <textdaten><text format="XML"><Content>
+      <P>(1) Hat der Mieter dem Vermieter für die Erfüllung seiner Pflichten
+        Sicherheit zu leisten, so darf diese höchstens das Dreifache der auf einen
+        Monat entfallenden Miete betragen.</P>
+      <P>(2) Ist als Sicherheit eine Geldsumme bereitzustellen, so ist der Mieter
+        zu drei gleichen monatlichen Teilzahlungen berechtigt.</P>
+    </Content></text></textdaten>
+    <fussnoten><Content><P>Fußnote, die nicht im Text landen soll</P></Content></fussnoten>
+  </norm>
+  <norm builddate="20261201000000" doknr="BJNR001950896BJNE055302377">
+    <metadaten>
+      <jurabk>BGB</jurabk>
+      <enbez>§ 556a</enbez>
+      <titel format="parat">Abrechnungsmaßstab für Betriebskosten</titel>
+    </metadaten>
+    <textdaten><text format="XML"><Content>
+      <P>(1) Haben die Vertragsparteien nichts anderes vereinbart, sind die
+        Betriebskosten nach dem Anteil der Wohnfläche umzulegen.</P>
+    </Content></text></textdaten>
+  </norm>
+  <norm builddate="20261201000000" doknr="BJNR001950896BJNE056402377">
+    <metadaten>
+      <jurabk>BGB</jurabk>
+      <enbez>§ 564a</enbez>
+      <titel format="parat">(weggefallen)</titel>
+    </metadaten>
+    <textdaten><text format="XML"><Content><P>-</P></Content></text></textdaten>
+  </norm>
+  <norm builddate="20261201000000" doknr="BJNR001950896BJNE058101377">
+    <metadaten>
+      <jurabk>BGB</jurabk>
+      <enbez>§ 581</enbez>
+      <titel format="parat">Vertragstypische Pflichten beim Pachtvertrag</titel>
+    </metadaten>
+    <textdaten><text format="XML"><Content>
+      <P>(1) Durch den Pachtvertrag wird der Verpächter verpflichtet …</P>
+    </Content></text></textdaten>
+  </norm>
+</dokumente>
