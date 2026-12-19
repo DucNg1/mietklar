@@ -1,0 +1,73 @@
+require "test_helper"
+
+class RetrieverTest < ActiveSupport::TestCase
+  # Returns a fixed vector, so tests need no API and control the vector ranking.
+  class FakeEmbedder
+    def initialize(vector) = @vector = vector
+    def embed_one(_text) = @vector
+  end
+
+  DIMENSIONS = Rails.configuration.x.rag.embedding_dimensions
+
+  def axis(index)
+    Array.new(DIMENSIONS, 0.0).tap { |v| v[index] = 1.0 }
+  end
+
+  def chunk(paragraph, title, content, embedding)
+    Chunk.create!(source: "BGB", paragraph: paragraph, title: title, content: content,
+                  strategy: "test", embedding: embedding)
+  end
+
+  setup do
+    # The question vector points at axis 0: § 1 is the closest by vector,
+    # § 3 is the farthest but the only one mentioning "Pfandrecht".
+    chunk("§ 1", "Miete", "Der Mieter zahlt die Miete an den Vermieter.", axis(0))
+    chunk("§ 2", "Kündigung", "Der Mieter kann kündigen.", axis(0).each_with_index.map { |x, i| i == 1 ? 0.5 : x })
+    chunk("§ 3", "Vermieterpfandrecht", "Der Vermieter hat ein Pfandrecht an den Sachen des Mieters.", axis(2))
+  end
+
+  # With only three chunks every term is in a third of them, so the default
+  # cutoff (25 %) would drop them all; 50 % drops only terms in 2+ chunks.
+  def search(mode, question, k: 2, common_term_cutoff: 0.5, **options)
+    Retriever.new(embedder: FakeEmbedder.new(axis(0)), strategy: "test", mode: mode,
+                  common_term_cutoff: common_term_cutoff, **options)
+             .call(question, k: k)
+             .map { |result| result.chunk.paragraph }
+  end
+
+  test "fuse ranks ids that several lists agree on first" do
+    assert_equal %w[b a d c], Retriever.fuse([ %w[a b c], %w[b d] ])
+  end
+
+  test "fuse keeps a single ranking unchanged" do
+    assert_equal %w[x y z], Retriever.fuse([ %w[x y z] ])
+  end
+
+  test "vector mode ranks by embedding only" do
+    assert_equal [ "§ 1", "§ 2" ], search("vector", "Gibt es ein Pfandrecht?")
+  end
+
+  test "hybrid mode brings in an exact keyword match the vectors miss" do
+    assert_includes search("hybrid", "Gibt es ein Pfandrecht?"), "§ 3"
+  end
+
+  test "hybrid results carry a cosine distance for every chunk" do
+    results = Retriever.new(embedder: FakeEmbedder.new(axis(0)), strategy: "test", mode: "hybrid",
+                            common_term_cutoff: 0.5)
+                       .call("Gibt es ein Pfandrecht?", k: 3)
+    pfandrecht = results.find { |r| r.chunk.paragraph == "§ 3" }
+    assert_in_delta 1.0, pfandrecht.distance, 1e-6
+  end
+
+  test "terms found in most chunks count as common and are left out of the keyword search" do
+    retriever = Retriever.new(embedder: FakeEmbedder.new(axis(0)), strategy: "test", common_term_cutoff: 0.5)
+    common = retriever.send(:common_terms)
+
+    assert_includes common, "miet"          # Mieter/Miete: in all three chunks
+    assert_not_includes common, "pfandrecht" # only in § 3
+  end
+
+  test "unknown modes are rejected" do
+    assert_raises(ArgumentError) { Retriever.new(embedder: FakeEmbedder.new(axis(0)), mode: "magic") }
+  end
+end

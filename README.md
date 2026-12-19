@@ -59,6 +59,7 @@ bin/rails eval:retrieval            # nur Suche messen (günstig)
 bin/rails eval:full                 # + Antworten und Ablehnungen
 JUDGE=1 bin/rails eval:full         # + LLM-as-judge
 STRATEGY=fixed K=3 bin/rails eval:retrieval   # Varianten vergleichen
+SEARCH=hybrid bin/rails eval:retrieval        # Vektor- + Volltextsuche (RRF)
 ```
 
 | Metrik | Bedeutung |
@@ -77,10 +78,18 @@ Jeder Lauf speichert die Details unter `eval/results/`.
 |---|---|---|---|---|---|---|
 | Baseline: paragraph, k=5 | 0.87 | 0.68 | 1.00 | 1.00 | 0.91 | 3.06 |
 | fixed (500 Zeichen), k=5 (nur Retrieval) | 0.85 | 0.72 | – | – | – | 0.24 |
-| _+ Hybrid Search_ | | | | | | |
+| paragraph + Hybrid Search (RRF), k=5 (nur Retrieval) | 0.63 | 0.46 | – | – | – | 0.27 |
+| fixed + Hybrid Search (RRF), k=5 (nur Retrieval) | 0.67 | 0.51 | – | – | – | 0.26 |
 | _+ Reranker_ | | | | | | |
 
 Stand 2026-12-19, 68 Fragen (60 beantwortbar, 8 fachfremd). Antworten und Judge: Standardmodell von RubyLLM (`gpt-6.1-sol`), Embeddings `text-embedding-3-small`. Faithfulness und Correctness beziehen sich nur auf die 53 beantworteten Fragen; 7 beantwortbare Fragen (11,7 %) wurden fälschlich abgelehnt, alle, weil der richtige Paragraph nicht unter den Top-5 war. Da dasselbe Modell antwortet und bewertet, sind die Judge-Werte eher optimistisch.
+
+Hybrid Search (Volltext mit deutschem Stemming + Vektoren, Reciprocal Rank Fusion) ist hier
+deutlich schlechter als reine Vektorsuche: Die Fragen sind umgangssprachlich, das Gesetz
+fachsprachlich („Eigenbedarf“ steht nicht in § 573, „Boiler“ nicht in § 536a). Die
+Volltextsuche trifft deshalb vor allem Allerweltswörter, und RRF gewichtet dieses Rauschen
+gleich stark wie die Vektorsuche (16 Fragen verloren, 2 gewonnen). Ohne den Filter für
+häufige Begriffe: Hit@5 0.67, MRR 0.49. Standard bleibt daher `RAG_SEARCH=vector`.
 
 ## Projektstruktur
 

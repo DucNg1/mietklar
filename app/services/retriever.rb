@@ -1,22 +1,113 @@
-# Finds the chunks most similar to a question (vector search via pgvector).
+# Finds the chunks most relevant to a question.
 #
-# Week-3 ideas: hybrid search (Postgres full-text + vectors with
-# Reciprocal Rank Fusion), a reranker, query rewriting.
+# Two modes, compared in the eval (SEARCH=vector|hybrid):
+#   vector – cosine similarity via pgvector
+#   hybrid – vector search + Postgres full-text search (German stemming),
+#            merged with Reciprocal Rank Fusion (RRF)
+#
+# Further ideas: a reranker, query rewriting.
 # Measure every change with `bin/rails eval:retrieval`.
 class Retriever
+  MODES = %w[vector hybrid].freeze
+
   Result = Struct.new(:chunk, :distance, keyword_init: true)
 
-  def initialize(embedder: Embedder.new, strategy: Rails.configuration.x.rag.chunk_strategy)
+  # RRF constant from Cormack et al. (2009); damps the influence of top ranks.
+  RRF_K = 60
+
+  def initialize(embedder: Embedder.new,
+                 strategy: Rails.configuration.x.rag.chunk_strategy,
+                 mode: Rails.configuration.x.rag.search_mode,
+                 candidates: 30,
+                 common_term_cutoff: 0.25)
+    raise ArgumentError, "Unbekannter Suchmodus: #{mode}" unless MODES.include?(mode)
+
     @embedder = embedder
     @strategy = strategy
+    @mode = mode
+    @candidates = candidates
+    @common_term_cutoff = common_term_cutoff
   end
 
   def call(question, k: Rails.configuration.x.rag.top_k)
     vector = @embedder.embed_one(question)
+    return vector_search(vector, k) if @mode == "vector"
 
+    hybrid_search(question, vector, k)
+  end
+
+  # Merges several rankings (arrays of ids, best first) into one.
+  # Each list contributes 1 / (RRF_K + rank) per id.
+  def self.fuse(rankings, rrf_k: RRF_K)
+    scores = Hash.new(0.0)
+    rankings.each do |ranking|
+      ranking.each_with_index { |id, index| scores[id] += 1.0 / (rrf_k + index + 1) }
+    end
+    scores.sort_by { |id, score| [ -score, id ] }.map(&:first)
+  end
+
+  private
+
+  def scope
     Chunk.with_strategy(@strategy)
-         .nearest_neighbors(:embedding, vector, distance: "cosine")
-         .first(k)
+  end
+
+  def vector_search(vector, limit)
+    scope.nearest_neighbors(:embedding, vector, distance: "cosine")
+         .first(limit)
          .map { |chunk| Result.new(chunk: chunk, distance: chunk.neighbor_distance) }
+  end
+
+  def hybrid_search(question, vector, k)
+    semantic = vector_search(vector, @candidates)
+    lexical_ids = keyword_ids(question)
+
+    ids = self.class.fuse([ semantic.map { |r| r.chunk.id }, lexical_ids ]).first(k)
+    known = semantic.index_by { |r| r.chunk.id }
+    missing = scope.where(id: ids - known.keys).index_by(&:id)
+
+    ids.map do |id|
+      known[id] || Result.new(chunk: missing[id], distance: cosine_distance(missing[id].embedding, vector))
+    end
+  end
+
+  # Full-text ranking. The question's words are OR-ed (questions are sentences,
+  # an AND query would rarely match), minus words that occur in a large share of
+  # all chunks: "Mieter" or "kündigen" say nothing in tenancy law.
+  def keyword_ids(question)
+    terms = lexemes(question) - common_terms
+    return [] if terms.empty?
+
+    # The lexemes are already stemmed, so match them as they are ('simple').
+    query = terms.map { |term| "'#{term.gsub("'", "''")}'" }.join(" | ")
+    tsquery = Chunk.sanitize_sql_array([ "to_tsquery('simple', ?)", query ])
+    scope.where("searchable @@ #{tsquery}")
+         .order(Arel.sql("ts_rank_cd(searchable, #{tsquery}) DESC, id"))
+         .limit(@candidates)
+         .pluck(:id)
+  end
+
+  def lexemes(text)
+    Chunk.connection.select_values(
+      Chunk.sanitize_sql_array([ "SELECT unnest(tsvector_to_array(to_tsvector('german', ?)))", text ])
+    )
+  end
+
+  # Lexemes present in more than common_term_cutoff of this strategy's chunks.
+  def common_terms
+    return [] unless @common_term_cutoff
+
+    @common_terms ||= begin
+      stats = Chunk.sanitize_sql_array([ "SELECT searchable FROM chunks WHERE strategy = ?", @strategy ])
+      sql = Chunk.sanitize_sql_array([ <<~SQL, scope.count * @common_term_cutoff ])
+        SELECT word FROM ts_stat(#{Chunk.connection.quote(stats)}) WHERE ndoc > ?
+      SQL
+      Chunk.connection.select_values(sql)
+    end
+  end
+
+  def cosine_distance(a, b)
+    dot = a.zip(b).sum { |x, y| x * y }
+    1 - dot / (Math.sqrt(a.sum { _1 * _1 }) * Math.sqrt(b.sum { _1 * _1 }))
   end
 end
