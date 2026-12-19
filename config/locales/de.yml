@@ -1,0 +1,97 @@
+de:
+  questions:
+    index:
+      title: "Mietrecht-Assistent"
+      home_label: "Mietrecht-Assistent, Startseite"
+      brand_scope: "Wohnraummietrecht · BGB §§ 535–580a"
+      note: "Keine Rechtsberatung"
+      switch_language: "Switch to English"
+      eyebrow: "Wohnraummietrecht nach dem BGB"
+      slogan: "Mietrecht verstehen."
+      slogan_accent: "Paragraph für Paragraph."
+      lead: >-
+        Stellen Sie Ihre Frage in eigenen Worten. Die Antwort stützt sich ausschließlich auf
+        die §§ 535–580a BGB und nennt zu jeder Aussage die Vorschrift, aus der sie stammt.
+      facts:
+        - "Grundlage: Wohnraummietrecht, §§ 535–580a BGB"
+        - "Jede Aussage mit Fundstelle belegt"
+        - "Keine Antwort ohne Rechtsgrundlage"
+      preview_aria: "Beispiel einer Antwort"
+      preview_label: "Beispiel"
+      preview_question: "Wie hoch darf die Mietkaution maximal sein?"
+      preview_answer: >-
+        Höchstens drei Monatsmieten, berechnet ohne die als Pauschale oder Vorauszahlung
+        ausgewiesenen Betriebskosten. Sie dürfen die Kaution in drei gleichen monatlichen
+        Raten zahlen.
+      topics_title: "Häufige Themen"
+      topics_text: "Beispielfragen zum Einstieg, mit einem Klick beantwortet."
+      method_title: "So entsteht eine Antwort"
+      steps:
+        - title: "Frage in eigenen Worten"
+          text: "Sie beschreiben Ihre Situation so, wie Sie sie erleben, ohne juristische Fachbegriffe."
+        - title: "Passende Vorschriften finden"
+          text: "Die Suche wählt aus dem Gesetzestext die Paragraphen, die Ihre Frage regeln."
+        - title: "Antwort mit Fundstellen"
+          text: "Die Antwort nennt zu jeder Aussage die Vorschrift. Regelt das Gesetz die Frage nicht, sagt sie das."
+      error: "Die KI-Anfrage ist fehlgeschlagen: %{message}"
+      error_title: "Die Anfrage ist fehlgeschlagen."
+      retry: "Erneut versuchen"
+      your_question: "Ihre Frage"
+      refused_title: "Dazu habe ich in den geprüften Vorschriften keine Antwort gefunden."
+      refused_text_html: >-
+        Antworten stützen sich nur auf das Wohnraummietrecht (§§ 535–580a BGB). Formulieren
+        Sie die Frage konkreter oder wählen Sie ein %{link}.
+      refused_link: "Thema auf der Startseite"
+      basis: "Rechtsgrundlage:"
+      no_basis: "keine Fundstelle angegeben"
+      memo_footer: >-
+        Automatisch aus dem Gesetzestext erstellt. Keine Rechtsberatung: Für Ihren Einzelfall
+        wenden Sie sich an einen Mieterverein oder eine Anwältin bzw. einen Anwalt.
+      sources_title: "Rechtsgrundlagen"
+      sources_count: "%{cited} zitiert · %{checked} geprüft"
+      tag_cited: "zitiert"
+      tag_checked: "geprüft"
+      law_language: ""
+      wording: "Wortlaut:"
+      footer_html: >-
+        <strong>Mietrecht-Assistent</strong> · Lernprojekt. Antworten werden automatisch erzeugt
+        und können Fehler enthalten; sie ersetzen keine Rechtsberatung.
+      footer_source: "Gesetzestext:"
+    ask_form:
+      label: "Ihre Frage zum Mietrecht"
+      placeholder_large: "z. B.: Wie hoch darf die Kaution sein?"
+      placeholder_compact: "Neue Frage stellen …"
+      submit_large: "Frage stellen"
+      submit_compact: "Fragen"
+      submitting: "Wird geprüft …"
+    topics:
+      - title: "Kaution"
+        scope: "§ 551"
+        questions:
+          - "Wie hoch darf die Mietkaution maximal sein?"
+          - "Muss ich die Kaution auf einmal bezahlen?"
+      - title: "Kündigung"
+        scope: "§§ 568–576"
+        questions:
+          - "Mit welcher Frist kann ich als Mieter kündigen?"
+          - "Darf mein Vermieter wegen Eigenbedarf kündigen?"
+      - title: "Miethöhe"
+        scope: "§§ 556d–561"
+        questions:
+          - "Um wie viel darf meine Miete steigen?"
+          - "Gilt die Mietpreisbremse auch für Neubauten?"
+      - title: "Mängel"
+        scope: "§§ 536–536d"
+        questions:
+          - "Die Heizung ist ausgefallen. Darf ich die Miete mindern?"
+          - "Muss ich Schimmel dem Vermieter melden?"
+      - title: "Nebenkosten"
+        scope: "§§ 556–560"
+        questions:
+          - "Bis wann muss die Nebenkostenabrechnung kommen?"
+          - "Wie werden die Nebenkosten verteilt?"
+      - title: "Modernisierung"
+        scope: "§§ 554–559"
+        questions:
+          - "Darf ich ein Balkonkraftwerk anbringen?"
+          - "Wie viel der Modernisierungskosten darf der Vermieter umlegen?"

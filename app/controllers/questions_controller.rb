@@ -4,8 +4,8 @@ class QuestionsController < ApplicationController
     @question = params[:q].to_s.strip
     return if @question.blank?
 
-    @answer = Answerer.new.call(@question)
+    @answer = Answerer.new.call(@question, language: I18n.locale.to_s)
   rescue RubyLLM::Error => e
-    @error = "Die KI-Anfrage ist fehlgeschlagen: #{e.message}"
+    @error = t(".error", message: e.message)
   end
 end
