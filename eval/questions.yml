@@ -14,6 +14,10 @@
 #   type                 answerable | out_of_scope
 #   expected_paragraphs  paragraphs that contain the answer (any one counts as a hit)
 #   reference_answer     short correct answer, used by the LLM judge
+#   category             optional: standard (default) | multi_paragraph | false_premise |
+#                        edge_case | out_of_scope_hard; the eval reports each category separately
+#   requires_all         optional: true if the answer needs every expected paragraph,
+#                        so a hit counts only when all of them are in the top k
 
 questions:
   - id: kaution-hoehe
@@ -440,3 +444,174 @@ questions:
     type: out_of_scope
     expected_paragraphs: []
     reference_answer: Nicht im Mietrecht des BGB geregelt (Werkvertragsrecht); das System soll ablehnen.
+
+  # ===================================================================
+  # Harder questions (2026-12-19): the standard set above is saturated
+  # with the reranker (Hit@5 1.00). These test combinations of rules,
+  # wrong assumptions, exceptions and near-miss topics outside §§ 535–580a.
+  # ===================================================================
+
+  # --- Several paragraphs needed ------------------------------------------
+
+  - id: hard-mieterhoehung-25-prozent
+    question: Mein Vermieter verlangt mit Verweis auf den Mietspiegel 25 % mehr Miete. Muss ich zustimmen, oder kann ich stattdessen kündigen?
+    type: answerable
+    category: multi_paragraph
+    requires_all: true
+    expected_paragraphs: ["§ 558", "§ 561"]
+    reference_answer: Eine Erhöhung auf die Vergleichsmiete darf innerhalb von drei Jahren höchstens 20 % betragen (in ausgewiesenen Gebieten 15 %), 25 % sind also zu viel. Statt zuzustimmen kann der Mieter bis zum Ablauf des zweiten Monats nach Zugang zum Ablauf des übernächsten Monats kündigen; dann tritt die Erhöhung nicht ein.
+
+  - id: hard-eigenbedarf-per-email
+    question: Mein Vermieter hat mir nach sechs Jahren wegen Eigenbedarf gekündigt, aber nur per E-Mail. Ist die Kündigung wirksam?
+    type: answerable
+    category: multi_paragraph
+    requires_all: true
+    expected_paragraphs: ["§ 568", "§ 573"]
+    reference_answer: Nein. Die Kündigung muss schriftlich erfolgen, eine E-Mail genügt dafür nicht. Außerdem braucht der Vermieter ein berechtigtes Interesse wie Eigenbedarf und muss die Gründe im Kündigungsschreiben angeben.
+
+  - id: hard-mietpreisbremse-vormiete
+    question: Meine neue Wohnung liegt in einem Gebiet mit Mietpreisbremse und kostet 30 % mehr als die Vergleichsmiete. Der Vermieter sagt, der Vormieter habe genauso viel gezahlt. Ist das zulässig?
+    type: answerable
+    category: multi_paragraph
+    requires_all: true
+    expected_paragraphs: ["§ 556e", "§ 556g"]
+    reference_answer: Grundsätzlich darf die Miete die Vergleichsmiete höchstens um 10 % übersteigen, eine höhere Vormiete darf aber vereinbart werden. Darauf kann sich der Vermieter nur berufen, wenn er die Höhe der Vormiete vor Vertragsschluss unaufgefordert mitgeteilt hat.
+
+  - id: hard-staffelmiete-plus-mietspiegel
+    question: Ich habe eine Staffelmiete. Jetzt will der Vermieter die Miete zusätzlich an den Mietspiegel anpassen. Geht das?
+    type: answerable
+    category: multi_paragraph
+    expected_paragraphs: ["§ 557a"]
+    reference_answer: Nein, während der Laufzeit einer Staffelmiete ist eine Erhöhung auf die Vergleichsmiete (und nach Modernisierung) ausgeschlossen.
+
+  - id: hard-nebenkosten-zu-spaet
+    question: Die Nebenkostenabrechnung für das Kalenderjahr 2024 kam erst im Februar 2026, mit 400 Euro Nachforderung. Muss ich zahlen?
+    type: answerable
+    category: multi_paragraph
+    expected_paragraphs: ["§ 556"]
+    reference_answer: In der Regel nicht. Die Abrechnung muss spätestens zwölf Monate nach Ende des Abrechnungszeitraums, hier also bis Ende 2025, beim Mieter sein; danach ist eine Nachforderung ausgeschlossen, außer der Vermieter hat die Verspätung nicht zu vertreten.
+
+  # --- Wrong assumption in the question -----------------------------------
+
+  - id: hard-kaution-sechs-monate
+    question: Mein Vermieter verlangt sechs Monatsmieten Kaution, weil ich Student bin. Das ist doch in Ordnung, wenn ich unterschreibe?
+    type: answerable
+    category: false_premise
+    expected_paragraphs: ["§ 551"]
+    reference_answer: Nein. Die Kaution darf höchstens drei Monatsmieten ohne Betriebskosten betragen; eine Vereinbarung zum Nachteil des Mieters ist unwirksam, auch wenn er unterschreibt.
+
+  - id: hard-vermieter-kuendigt-ohne-grund
+    question: Mein Vermieter kann mir doch genauso wie ich mit drei Monaten Frist und ohne Grund kündigen, oder?
+    type: answerable
+    category: false_premise
+    expected_paragraphs: ["§ 573", "§ 573c"]
+    reference_answer: Nein. Der Vermieter braucht ein berechtigtes Interesse, etwa Eigenbedarf, und muss es im Kündigungsschreiben angeben. Seine Frist verlängert sich außerdem nach fünf und acht Jahren um je drei Monate.
+
+  - id: hard-modernisierung-elf-prozent
+    question: Nach einer Modernisierung darf der Vermieter 11 Prozent der Kosten auf die Jahresmiete umlegen, richtig?
+    type: answerable
+    category: false_premise
+    expected_paragraphs: ["§ 559"]
+    reference_answer: Nein, es sind 8 Prozent der für die Wohnung aufgewendeten Kosten. Zusätzlich darf die Monatsmiete innerhalb von sechs Jahren um höchstens 3 Euro pro Quadratmeter steigen (2 Euro, wenn sie unter 7 Euro lag).
+
+  - id: hard-minderung-ausgeschlossen
+    question: In meinem Mietvertrag steht, dass Mietminderung ausgeschlossen ist. Kann ich deshalb wirklich nie mindern?
+    type: answerable
+    category: false_premise
+    expected_paragraphs: ["§ 536"]
+    reference_answer: Doch. Bei Wohnraum ist eine Vereinbarung, die das Minderungsrecht zum Nachteil des Mieters einschränkt, unwirksam.
+
+  - id: hard-ausland-keine-miete
+    question: Ich bin drei Monate im Ausland und nutze die Wohnung nicht. Dann muss ich in der Zeit auch keine Miete zahlen, oder?
+    type: answerable
+    category: false_premise
+    expected_paragraphs: ["§ 537"]
+    reference_answer: Doch. Wer die Wohnung aus persönlichen Gründen nicht nutzt, bleibt zur Miete verpflichtet; der Vermieter muss sich nur ersparte Aufwendungen und Vorteile aus einer anderen Verwertung anrechnen lassen.
+
+  # --- Exceptions and special cases ----------------------------------------
+
+  - id: hard-modernisierung-minderung
+    question: Während der Fassadendämmung ist es seit Wochen laut und staubig. Darf ich die Miete mindern?
+    type: answerable
+    category: edge_case
+    expected_paragraphs: ["§ 536"]
+    reference_answer: Bei einer energetischen Modernisierung bleibt eine Beeinträchtigung für drei Monate außer Betracht; erst danach ist eine Minderung möglich.
+
+  - id: hard-studentenwohnheim
+    question: Ich wohne in einem Studentenwohnheim. Gilt für mich die Kappungsgrenze bei Mieterhöhungen?
+    type: answerable
+    category: edge_case
+    expected_paragraphs: ["§ 549"]
+    reference_answer: Nein. Für Wohnraum in einem Studenten- oder Jugendwohnheim gelten die Vorschriften über Mietpreisbremse und Mieterhöhung (§§ 556d bis 561) nicht.
+
+  - id: hard-voruebergehend-gemietet
+    question: Ich habe eine Wohnung nur für die zwei Monate meines Projekts gemietet. Habe ich denselben Kündigungsschutz wie ein normaler Mieter?
+    type: answerable
+    category: edge_case
+    expected_paragraphs: ["§ 549", "§ 573c"]
+    reference_answer: Nein. Bei Wohnraum, der nur zum vorübergehenden Gebrauch vermietet ist, gelten die Schutzvorschriften zu Mieterhöhung und Kündigung nicht, und es kann eine kürzere Kündigungsfrist vereinbart werden.
+
+  - id: hard-werkswohnung
+    question: Ich wohne in einer Werkswohnung und habe meinen Job gekündigt. Wie schnell kann mir mein Arbeitgeber die Wohnung kündigen?
+    type: answerable
+    category: edge_case
+    expected_paragraphs: ["§ 576"]
+    reference_answer: Nach dem Ende des Arbeitsverhältnisses gelten kürzere Fristen, wenn die Wohnung für einen anderen Beschäftigten gebraucht wird – bei weniger als zehn Jahren Mietdauer bis zum dritten Werktag zum Ablauf des übernächsten Monats; ist die Nähe zur Arbeitsstätte nötig, sogar zum Ablauf desselben Monats.
+
+  - id: hard-maengelverzicht-arglist
+    question: Ich habe im Mietvertrag auf Ansprüche wegen Mängeln verzichtet. Jetzt zeigt sich, dass der Vermieter den Hausschwamm kannte und verschwiegen hat. Bin ich an den Verzicht gebunden?
+    type: answerable
+    category: edge_case
+    expected_paragraphs: ["§ 536d", "§ 536"]
+    reference_answer: Nein. Auf einen Ausschluss der Mängelrechte kann sich der Vermieter nicht berufen, wenn er den Mangel arglistig verschwiegen hat; bei Wohnraum ist ein Ausschluss der Minderung ohnehin unwirksam.
+
+  - id: hard-miete-vorausbezahlt
+    question: Ich habe die Miete für ein halbes Jahr im Voraus bezahlt, aber das Mietverhältnis endet schon nach zwei Monaten. Bekomme ich den Rest zurück?
+    type: answerable
+    category: edge_case
+    expected_paragraphs: ["§ 547"]
+    reference_answer: Ja, der Vermieter muss die im Voraus gezahlte Miete für die Zeit nach dem Ende zurückzahlen und ab Empfang verzinsen; hat er das Ende nicht zu vertreten, nach Bereicherungsrecht.
+
+  - id: hard-ladenlokal
+    question: Mein Vermieter will mir mein Ladenlokal ohne Grund kündigen. Darf er das, und mit welcher Frist?
+    type: answerable
+    category: edge_case
+    expected_paragraphs: ["§ 580a", "§ 578"]
+    reference_answer: Ja, für Geschäftsräume gilt der Kündigungsschutz für Wohnraum nicht. Die ordentliche Kündigung ist spätestens am dritten Werktag eines Kalendervierteljahres zum Ablauf des nächsten Kalendervierteljahres zulässig.
+
+  # --- Close to tenancy law, but not covered by §§ 535–580a ---------------
+
+  - id: oos-hard-maklerprovision
+    question: Muss ich als Mieter die Maklerprovision zahlen, wenn der Vermieter den Makler beauftragt hat?
+    type: out_of_scope
+    category: out_of_scope_hard
+    expected_paragraphs: []
+    reference_answer: Nicht in §§ 535–580a BGB geregelt (Wohnungsvermittlungsgesetz); das System soll ablehnen.
+
+  - id: oos-hard-nachbar-eigenheim
+    question: Mein Nachbar im Haus nebenan lässt jeden Abend laute Musik laufen. Was kann ich als Hauseigentümer dagegen tun?
+    type: out_of_scope
+    category: out_of_scope_hard
+    expected_paragraphs: []
+    reference_answer: Kein Mietverhältnis, Nachbarrecht; das System soll ablehnen.
+
+  - id: oos-hard-kleingarten
+    question: Mit welcher Frist kann ich meinen gepachteten Kleingarten kündigen?
+    type: out_of_scope
+    category: out_of_scope_hard
+    expected_paragraphs: []
+    reference_answer: Pacht bzw. Bundeskleingartengesetz, nicht in §§ 535–580a BGB; das System soll ablehnen.
+
+  - id: oos-hard-mieteinnahmen-steuer
+    question: Muss ich die Mieteinnahmen aus meiner Einliegerwohnung versteuern?
+    type: out_of_scope
+    category: out_of_scope_hard
+    expected_paragraphs: []
+    reference_answer: Steuerrecht; das System soll ablehnen.
+
+  - id: oos-hard-schufa
+    question: Darf ein Vermieter schon bei der Wohnungsbesichtigung eine Schufa-Auskunft von mir verlangen?
+    type: out_of_scope
+    category: out_of_scope_hard
+    expected_paragraphs: []
+    reference_answer: Datenschutzrecht, nicht in §§ 535–580a BGB; das System soll ablehnen.

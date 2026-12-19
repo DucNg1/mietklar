@@ -82,6 +82,7 @@ Jeder Lauf speichert die Details unter `eval/results/`.
 | paragraph + Hybrid Search (RRF), k=5 (nur Retrieval) | 0.63 | 0.46 | – | – | – | 0.27 |
 | fixed + Hybrid Search (RRF), k=5 (nur Retrieval) | 0.67 | 0.51 | – | – | – | 0.26 |
 | paragraph + Reranker (LLM, Top-30), k=5 | 1.00 | 0.99 | 1.00 | 1.00 | 0.97 | 6.29 |
+| paragraph + Reranker, k=5, **90 Fragen** inkl. schwerer Fragen | 1.00 | 0.99 | 1.00 | 1.00 | 0.97 | 6.32 |
 
 Stand 2026-12-19, 68 Fragen (60 beantwortbar, 8 fachfremd). Antworten und Judge: Standardmodell von RubyLLM (`gpt-6.1-sol`), Embeddings `text-embedding-3-small`. Faithfulness und Correctness beziehen sich nur auf die 53 beantworteten Fragen; 7 beantwortbare Fragen (11,7 %) wurden fälschlich abgelehnt, alle, weil der richtige Paragraph nicht unter den Top-5 war. Da dasselbe Modell antwortet und bewertet, sind die Judge-Werte eher optimistisch.
 
@@ -99,6 +100,26 @@ Platz 1. Fälschliche Ablehnungen sinken von 7 auf 1 (`moebliertes-zimmer`), Cor
 steigt von 0.91 auf 0.97 (57 von 59). Der Preis: ein zusätzlicher LLM-Aufruf mit ~30
 Auszügen pro Frage, die Latenz verdoppelt sich etwa (3.1 → 6.3 s). Weil dasselbe Modell
 sortiert, antwortet und bewertet, gilt der Hinweis zu optimistischen Judge-Werten erst recht.
+
+**Schwerere Fragen (22 zusätzliche, Kategorien im Eval-Set).** Weil das Standard-Set mit
+Reranker gesättigt war, testen sie Fragen mit mehreren nötigen Paragraphen (`requires_all`:
+Treffer nur, wenn alle in den Top-5 sind), falschen Annahmen, Ausnahmen und fachfremden
+Themen nah am Mietrecht. Die Eval weist jede Kategorie separat aus:
+
+| Kategorie | Fragen | Hit@5 ohne → mit Reranker | Ablehnung korrekt | Correctness (Judge) |
+|---|---|---|---|---|
+| multi_paragraph | 5 | 0.60 → 1.00 | – | 1.00 |
+| false_premise | 5 | 0.80 → 1.00 | – | 0.80 |
+| edge_case | 7 | 0.86 → 1.00 | – | 1.00 |
+| out_of_scope_hard | 5 | – | 1.00 | – |
+
+Auch diese Fragen löst das System fast vollständig; die Retrieval-Metriken sind damit auf
+diesem Set ausgereizt. Eine manuelle Durchsicht der 22 Antworten zeigt Schwächen, die der
+Judge nicht erkennt: Die Antwort zur Kündigung per E-Mail nennt nur den Formfehler, nicht
+die Begründungspflicht, und wird trotzdem als korrekt gewertet; die Antwort zur
+Modernisierungsumlage beginnt sachlich falsch mit „Nach dem Auszug …“, bemängelt wird nur
+die fehlende Kappungsgrenze. Außerdem wechselt die Anrede zwischen „Sie“ und „du“.
+Nächster Hebel ist daher die Antwortqualität (Prompt) und ein unabhängiger Judge.
 
 ## Projektstruktur
 

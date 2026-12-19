@@ -59,12 +59,15 @@ module Evaluation
       row = {
         "id" => question["id"], "question" => question["question"],
         "type" => answerable ? "answerable" : "out_of_scope",
+        "category" => question.fetch("category", "standard"),
         "expected" => expected, "retrieved" => retrieved,
         "latency_s" => (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2)
       }
 
       if answerable
-        row["hit"] = Metrics.hit_at_k(expected, retrieved, @k)
+        # requires_all: the answer needs every expected paragraph, not just one
+        hit = question["requires_all"] ? :all_at_k : :hit_at_k
+        row["hit"] = Metrics.public_send(hit, expected, retrieved, @k)
         row["reciprocal_rank"] = Metrics.reciprocal_rank(expected, retrieved)
       end
 
@@ -81,11 +84,7 @@ module Evaluation
     end
 
     def summarize(rows)
-      answerable = rows.select { |r| r["type"] == "answerable" }
-      out_of_scope = rows - answerable
-      as_score = ->(flag) { flag.nil? ? nil : (flag ? 1.0 : 0.0) }
-
-      summary = {
+      summary = scores(rows).merge(
         "run_at" => Time.current.iso8601,
         "strategy" => @strategy,
         "search" => @search,
@@ -94,7 +93,21 @@ module Evaluation
         "k" => @k,
         "embedding_model" => Rails.configuration.x.rag.embedding_model,
         "llm_model" => (ENV["LLM_MODEL"].presence if @with_answers),
-        "questions" => rows.size,
+        "questions" => rows.size
+      )
+      summary["by_category"] = rows.group_by { |r| r["category"] }.sort.to_h do |category, group|
+        [ category, scores(group).merge("questions" => group.size) ]
+      end
+      summary
+    end
+
+    # Metrics for a set of rows (all questions, or one category).
+    def scores(rows)
+      answerable = rows.select { |r| r["type"] == "answerable" }
+      out_of_scope = rows - answerable
+      as_score = ->(flag) { flag.nil? ? nil : (flag ? 1.0 : 0.0) }
+
+      summary = {
         "hit_at_k" => Metrics.mean(answerable.map { |r| r["hit"] }),
         "mrr" => Metrics.mean(answerable.map { |r| r["reciprocal_rank"] }),
         "avg_latency_s" => Metrics.mean(rows.map { |r| r["latency_s"] })
@@ -122,6 +135,16 @@ module Evaluation
       path
     end
 
+    def print_categories(by_category, fmt)
+      puts
+      puts "| Kategorie | Fragen | Hit@#{@k} | MRR | Ablehnung korrekt | Fälschlich abgelehnt | Correctness |"
+      puts "|---|---|---|---|---|---|---|"
+      by_category.each do |category, s|
+        puts "| #{category} | #{s['questions']} | #{fmt.call(s['hit_at_k'])} | #{fmt.call(s['mrr'])} | " \
+             "#{fmt.call(s['refusal_accuracy'])} | #{fmt.call(s['false_refusal_rate'])} | #{fmt.call(s['correctness'])} |"
+      end
+    end
+
     def variant
       [ @strategy, @search, ("rerank" if @rerank) ].compact.join(", ")
     end
@@ -137,6 +160,7 @@ module Evaluation
       puts "| #{variant}, k=#{@k} | #{fmt.call(summary['hit_at_k'])} | #{fmt.call(summary['mrr'])} | " \
            "#{fmt.call(summary['refusal_accuracy'])} | #{fmt.call(summary['faithfulness'])} | " \
            "#{fmt.call(summary['correctness'])} | #{fmt.call(summary['avg_latency_s'])} |"
+      print_categories(summary["by_category"], fmt) if summary["by_category"].size > 1
       puts
       puts "Tipp: Diese Zeile in die Ergebnistabelle im README kopieren."
     end

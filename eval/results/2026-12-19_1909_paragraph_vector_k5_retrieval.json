@@ -1,0 +1,1724 @@
+{
+  "summary": {
+    "hit_at_k": 0.8441558441558441,
+    "mrr": 0.6681818181818182,
+    "avg_latency_s": 0.2627777777777778,
+    "run_at": "2026-12-19T19:09:29Z",
+    "strategy": "paragraph",
+    "search": "vector",
+    "rerank": false,
+    "rerank_model": null,
+    "k": 5,
+    "embedding_model": "text-embedding-3-small",
+    "llm_model": null,
+    "questions": 90,
+    "by_category": {
+      "edge_case": {
+        "hit_at_k": 0.8571428571428571,
+        "mrr": 0.6666666666666667,
+        "avg_latency_s": 0.24714285714285714,
+        "questions": 7
+      },
+      "false_premise": {
+        "hit_at_k": 0.8,
+        "mrr": 0.6,
+        "avg_latency_s": 0.23399999999999999,
+        "questions": 5
+      },
+      "multi_paragraph": {
+        "hit_at_k": 0.6,
+        "mrr": 0.6333333333333333,
+        "avg_latency_s": 0.242,
+        "questions": 5
+      },
+      "out_of_scope_hard": {
+        "hit_at_k": null,
+        "mrr": null,
+        "avg_latency_s": 0.22999999999999998,
+        "questions": 5
+      },
+      "standard": {
+        "hit_at_k": 0.8666666666666667,
+        "mrr": 0.6769444444444445,
+        "avg_latency_s": 0.27044117647058824,
+        "questions": 68
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "kaution-hoehe",
+      "question": "Wie hoch darf die Mietkaution maximal sein?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 551"
+      ],
+      "retrieved": [
+        "§ 551",
+        "§ 558",
+        "§ 558",
+        "§ 556e",
+        "§ 556d"
+      ],
+      "latency_s": 2.01,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "kuendigungsfrist-mieter",
+      "question": "Mit welcher Frist kann ich als Mieter meine Wohnung kündigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 573c"
+      ],
+      "retrieved": [
+        "§ 576",
+        "§ 573c",
+        "§ 573a",
+        "§ 575a",
+        "§ 573b"
+      ],
+      "latency_s": 0.62,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "eigenbedarf",
+      "question": "Darf mein Vermieter mir wegen Eigenbedarf kündigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 573"
+      ],
+      "retrieved": [
+        "§ 573b",
+        "§ 573",
+        "§ 573a",
+        "§ 576",
+        "§ 574"
+      ],
+      "latency_s": 0.22,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "kappungsgrenze",
+      "question": "Um wie viel darf die Miete innerhalb von drei Jahren höchstens steigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 558"
+      ],
+      "retrieved": [
+        "§ 558",
+        "§ 559",
+        "§ 558",
+        "§ 556d",
+        "§ 559"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "mietminderung-heizung",
+      "question": "Die Heizung ist im Winter ausgefallen. Muss ich trotzdem die volle Miete zahlen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 536"
+      ],
+      "retrieved": [
+        "§ 559e",
+        "§ 559f",
+        "§ 556c",
+        "§ 537",
+        "§ 559"
+      ],
+      "latency_s": 0.27,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "nebenkosten-frist",
+      "question": "Bis wann muss mir der Vermieter die Nebenkostenabrechnung schicken?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 556"
+      ],
+      "retrieved": [
+        "§ 556",
+        "§ 556b",
+        "§ 556g",
+        "§ 556",
+        "§ 560"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "fristlos-mietrueckstand",
+      "question": "Kann mir fristlos gekündigt werden, wenn ich mit der Miete im Rückstand bin?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 543",
+        "§ 569"
+      ],
+      "retrieved": [
+        "§ 576",
+        "§ 569",
+        "§ 543",
+        "§ 573c",
+        "§ 575a"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "untervermietung",
+      "question": "Darf ich ein Zimmer meiner Wohnung untervermieten?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 553",
+        "§ 540"
+      ],
+      "retrieved": [
+        "§ 553",
+        "§ 573b",
+        "§ 573a",
+        "§ 549",
+        "§ 567"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "verkauf-haus",
+      "question": "Mein Vermieter hat das Haus verkauft. Gilt mein Mietvertrag weiter?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 566"
+      ],
+      "retrieved": [
+        "§ 566",
+        "§ 562a",
+        "§ 566a",
+        "§ 567b",
+        "§ 577"
+      ],
+      "latency_s": 0.25,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "muendlicher-vertrag",
+      "question": "Was gilt, wenn ein Mietvertrag über mehrere Jahre nur mündlich geschlossen wurde?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 550"
+      ],
+      "retrieved": [
+        "§ 550",
+        "§ 544",
+        "§ 575",
+        "§ 566c",
+        "§ 542"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "modernisierung",
+      "question": "Wie viel der Modernisierungskosten darf der Vermieter auf die Jahresmiete umlegen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 559"
+      ],
+      "retrieved": [
+        "§ 559",
+        "§ 559",
+        "§ 559e",
+        "§ 556e",
+        "§ 555c"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "mietpreisbremse",
+      "question": "Wie teuer darf eine neue Wohnung in einer Stadt mit Mietpreisbremse höchstens sein?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 556d"
+      ],
+      "retrieved": [
+        "§ 556d",
+        "§ 558",
+        "§ 558",
+        "§ 559",
+        "§ 559"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "staffelmiete",
+      "question": "Was ist eine Staffelmiete?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 557a"
+      ],
+      "retrieved": [
+        "§ 557a",
+        "§ 557",
+        "§ 557b",
+        "§ 558",
+        "§ 556a"
+      ],
+      "latency_s": 0.22,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "verjaehrung-schaeden",
+      "question": "Wie lange kann der Vermieter nach meinem Auszug noch Schadensersatz für Schäden an der Wohnung verlangen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 548"
+      ],
+      "retrieved": [
+        "§ 571",
+        "§ 546a",
+        "§ 548",
+        "§ 576",
+        "§ 536a"
+      ],
+      "latency_s": 0.22,
+      "hit": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "kuendigung-whatsapp",
+      "question": "Kann ich meine Wohnung per WhatsApp kündigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 568"
+      ],
+      "retrieved": [
+        "§ 573a",
+        "§ 576",
+        "§ 573b",
+        "§ 573c",
+        "§ 573"
+      ],
+      "latency_s": 0.25,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "rueckgabe",
+      "question": "Was muss ich mit der Wohnung machen, wenn das Mietverhältnis endet?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 546"
+      ],
+      "retrieved": [
+        "§ 542",
+        "§ 576",
+        "§ 562a",
+        "§ 573a",
+        "§ 547"
+      ],
+      "latency_s": 0.26,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "oos-gewaehrleistung-kauf",
+      "question": "Wie lange habe ich Gewährleistung, wenn ich einen gebrauchten Laptop kaufe?",
+      "type": "out_of_scope",
+      "category": "standard",
+      "expected": [],
+      "retrieved": [
+        "§ 548",
+        "§ 544",
+        "§ 538",
+        "§ 566",
+        "§ 536"
+      ],
+      "latency_s": 0.22
+    },
+    {
+      "id": "oos-mindestlohn",
+      "question": "Wie hoch ist der gesetzliche Mindestlohn?",
+      "type": "out_of_scope",
+      "category": "standard",
+      "expected": [],
+      "retrieved": [
+        "§ 556d",
+        "§ 557a",
+        "§ 557",
+        "§ 558",
+        "§ 558d"
+      ],
+      "latency_s": 0.23
+    },
+    {
+      "id": "oos-umzug-steuer",
+      "question": "Kann ich meine Umzugskosten von der Steuer absetzen?",
+      "type": "out_of_scope",
+      "category": "standard",
+      "expected": [],
+      "retrieved": [
+        "§ 560",
+        "§ 556a",
+        "§ 559a",
+        "§ 556",
+        "§ 559c"
+      ],
+      "latency_s": 0.21
+    },
+    {
+      "id": "oos-urlaub",
+      "question": "Wie viele Urlaubstage stehen mir als Arbeitnehmer zu?",
+      "type": "out_of_scope",
+      "category": "standard",
+      "expected": [],
+      "retrieved": [
+        "§ 576",
+        "§ 557a",
+        "§ 573c",
+        "§ 580a",
+        "§ 576b"
+      ],
+      "latency_s": 0.23
+    },
+    {
+      "id": "maengel-melden",
+      "question": "In meinem Bad hat sich Schimmel gebildet. Muss ich das dem Vermieter melden?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 536c"
+      ],
+      "retrieved": [
+        "§ 536c",
+        "§ 536a",
+        "§ 559d",
+        "§ 536",
+        "§ 556g"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "mangel-selbst-beheben",
+      "question": "Mein Vermieter repariert den kaputten Boiler einfach nicht. Darf ich selbst einen Handwerker holen und ihm die Rechnung schicken?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 536a"
+      ],
+      "retrieved": [
+        "§ 539",
+        "§ 556c",
+        "§ 559f",
+        "§ 536a",
+        "§ 559e"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "id": "mangel-bei-einzug-bekannt",
+      "question": "Ich wusste schon beim Einzug, dass die Fenster undicht sind. Kann ich trotzdem die Miete mindern?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 536b"
+      ],
+      "retrieved": [
+        "§ 536",
+        "§ 559",
+        "§ 559",
+        "§ 558",
+        "§ 555d"
+      ],
+      "latency_s": 0.23,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "gebrauchsspuren",
+      "question": "Muss ich beim Auszug für normale Gebrauchsspuren wie einen abgelaufenen Teppich zahlen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 538"
+      ],
+      "retrieved": [
+        "§ 538",
+        "§ 539",
+        "§ 556g",
+        "§ 536",
+        "§ 566"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "schimmel-fristlos",
+      "question": "Kann ich fristlos kündigen, wenn der Schimmel in der Wohnung meine Gesundheit gefährdet?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 569",
+        "§ 543"
+      ],
+      "retrieved": [
+        "§ 569",
+        "§ 576",
+        "§ 573b",
+        "§ 573a",
+        "§ 543"
+      ],
+      "latency_s": 0.27,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "einbaukueche-mitnehmen",
+      "question": "Darf ich die Einbauküche, die ich selbst eingebaut habe, beim Auszug wieder mitnehmen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 539",
+        "§ 552"
+      ],
+      "retrieved": [
+        "§ 562b",
+        "§ 539",
+        "§ 546",
+        "§ 553",
+        "§ 554"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "balkonkraftwerk",
+      "question": "Darf ich ein Balkonkraftwerk an meiner Mietwohnung anbringen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 554"
+      ],
+      "retrieved": [
+        "§ 554",
+        "§ 559f",
+        "§ 559e",
+        "§ 553",
+        "§ 555b"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "wallbox",
+      "question": "Kann ich verlangen, dass ich eine Ladestation für mein E-Auto einbauen darf?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 554"
+      ],
+      "retrieved": [
+        "§ 554",
+        "§ 556c",
+        "§ 553",
+        "§ 556",
+        "§ 556d"
+      ],
+      "latency_s": 0.26,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "reparaturen-dulden",
+      "question": "Muss ich Handwerker in die Wohnung lassen, wenn die Wasserleitungen repariert werden?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 555a"
+      ],
+      "retrieved": [
+        "§ 576b",
+        "§ 554",
+        "§ 555a",
+        "§ 559f",
+        "§ 559d"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "modernisierung-ankuendigung",
+      "question": "Wie lange vorher muss mein Vermieter eine Modernisierung ankündigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 555c"
+      ],
+      "retrieved": [
+        "§ 555c",
+        "§ 555e",
+        "§ 555d",
+        "§ 559d",
+        "§ 559"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "modernisierung-haerte",
+      "question": "Ich bin schwer krank und der Vermieter will das ganze Haus sanieren. Muss ich das hinnehmen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 555d"
+      ],
+      "retrieved": [
+        "§ 555a",
+        "§ 555d",
+        "§ 559",
+        "§ 554",
+        "§ 573b"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "modernisierung-sonderkuendigung",
+      "question": "Kann ich ausziehen, wenn eine Modernisierung angekündigt wurde?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 555e"
+      ],
+      "retrieved": [
+        "§ 555e",
+        "§ 555c",
+        "§ 555d",
+        "§ 555b",
+        "§ 559c"
+      ],
+      "latency_s": 0.27,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "modernisierung-kappung",
+      "question": "Um wie viel darf meine Miete nach einer Modernisierung höchstens pro Quadratmeter steigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 559"
+      ],
+      "retrieved": [
+        "§ 559",
+        "§ 559",
+        "§ 559e",
+        "§ 558",
+        "§ 556e"
+      ],
+      "latency_s": 0.22,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "nebenkosten-einwendungen",
+      "question": "Wie lange habe ich Zeit, Fehler in meiner Nebenkostenabrechnung zu beanstanden?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 556"
+      ],
+      "retrieved": [
+        "§ 556",
+        "§ 560",
+        "§ 548",
+        "§ 536c",
+        "§ 556b"
+      ],
+      "latency_s": 0.21,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "nebenkosten-verteilung",
+      "question": "Nach welchem Schlüssel werden die Nebenkosten verteilt, wenn im Mietvertrag nichts dazu steht?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 556a"
+      ],
+      "retrieved": [
+        "§ 556",
+        "§ 556a",
+        "§ 560",
+        "§ 556",
+        "§ 551"
+      ],
+      "latency_s": 0.26,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "vorauszahlung-anpassen",
+      "question": "Darf der Vermieter nach der Nebenkostenabrechnung meine monatliche Vorauszahlung erhöhen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 560"
+      ],
+      "retrieved": [
+        "§ 558b",
+        "§ 558",
+        "§ 558",
+        "§ 560",
+        "§ 559"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "id": "miete-faelligkeit",
+      "question": "Bis wann muss ich die Miete jeden Monat überwiesen haben?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 556b"
+      ],
+      "retrieved": [
+        "§ 579",
+        "§ 566b",
+        "§ 556b",
+        "§ 566c",
+        "§ 551"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "kaution-raten",
+      "question": "Muss ich die ganze Kaution auf einmal bezahlen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 551"
+      ],
+      "retrieved": [
+        "§ 551",
+        "§ 579",
+        "§ 558",
+        "§ 547",
+        "§ 562c"
+      ],
+      "latency_s": 0.27,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "kaution-anlage",
+      "question": "Muss mein Vermieter die Kaution getrennt von seinem eigenen Geld anlegen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 551"
+      ],
+      "retrieved": [
+        "§ 551",
+        "§ 562c",
+        "§ 547",
+        "§ 539",
+        "§ 546a"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "vertragsstrafe",
+      "question": "Im Mietvertrag steht eine Strafe von 500 Euro, wenn ich gegen die Hausordnung verstoße. Ist das erlaubt?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 555"
+      ],
+      "retrieved": [
+        "§ 555",
+        "§ 559d",
+        "§ 541",
+        "§ 536",
+        "§ 556g"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "vermieterpfandrecht",
+      "question": "Darf der Vermieter meine Möbel behalten, wenn ich Mietschulden habe?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 562"
+      ],
+      "retrieved": [
+        "§ 562b",
+        "§ 555a",
+        "§ 546a",
+        "§ 571",
+        "§ 551"
+      ],
+      "latency_s": 0.23,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "mietpreisbremse-rueckforderung",
+      "question": "Meine Miete liegt über der Mietpreisbremse. Bekomme ich das zu viel Gezahlte zurück?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 556g"
+      ],
+      "retrieved": [
+        "§ 558",
+        "§ 558",
+        "§ 556g",
+        "§ 547",
+        "§ 558b"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "mietpreisbremse-neubau",
+      "question": "Gilt die Mietpreisbremse auch für eine Neubauwohnung?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 556f"
+      ],
+      "retrieved": [
+        "§ 556d",
+        "§ 559",
+        "§ 558",
+        "§ 559",
+        "§ 558"
+      ],
+      "latency_s": 0.21,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "indexmiete",
+      "question": "Wie oft darf eine Indexmiete erhöht werden?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 557b"
+      ],
+      "retrieved": [
+        "§ 557b",
+        "§ 558",
+        "§ 557",
+        "§ 559",
+        "§ 558"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "staffelmiete-kuendigungsausschluss",
+      "question": "Ich habe eine Staffelmiete und laut Vertrag kann ich nicht kündigen. Wie lange bin ich gebunden?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 557a"
+      ],
+      "retrieved": [
+        "§ 557a",
+        "§ 544",
+        "§ 573c",
+        "§ 576",
+        "§ 550"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "mieterhoehung-wartezeit",
+      "question": "Wie oft darf mein Vermieter die Miete an die ortsübliche Vergleichsmiete anpassen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 558"
+      ],
+      "retrieved": [
+        "§ 558",
+        "§ 558",
+        "§ 557",
+        "§ 558b",
+        "§ 559"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "mieterhoehung-zustimmungsfrist",
+      "question": "Ich habe ein Mieterhöhungsverlangen bekommen. Wie lange habe ich Zeit, mich zu entscheiden?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 558b"
+      ],
+      "retrieved": [
+        "§ 558b",
+        "§ 558",
+        "§ 575",
+        "§ 559",
+        "§ 561"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "kuendigung-nach-mieterhoehung",
+      "question": "Kann ich nach einer Mieterhöhung kurzfristig kündigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 561"
+      ],
+      "retrieved": [
+        "§ 561",
+        "§ 576",
+        "§ 573a",
+        "§ 573b",
+        "§ 573c"
+      ],
+      "latency_s": 0.26,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "partnerin-einziehen",
+      "question": "Meine Freundin möchte bei mir einziehen. Brauche ich dafür die Erlaubnis meines Vermieters?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 553",
+        "§ 540"
+      ],
+      "retrieved": [
+        "§ 553",
+        "§ 554",
+        "§ 558b",
+        "§ 573a",
+        "§ 540"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "tod-ehepartner",
+      "question": "Mein Mann ist gestorben und stand allein im Mietvertrag. Muss ich jetzt ausziehen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 563"
+      ],
+      "retrieved": [
+        "§ 563",
+        "§ 580",
+        "§ 563a",
+        "§ 564",
+        "§ 573a"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "erbe-kuendigung",
+      "question": "Meine Mutter hat allein gelebt und ist gestorben. Wie komme ich als Erbe aus ihrem Mietvertrag heraus?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 564"
+      ],
+      "retrieved": [
+        "§ 563",
+        "§ 563b",
+        "§ 563a",
+        "§ 564",
+        "§ 580"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "id": "kaution-nach-verkauf",
+      "question": "Das Haus wurde verkauft. Wer zahlt mir beim Auszug die Kaution zurück?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 566a"
+      ],
+      "retrieved": [
+        "§ 566",
+        "§ 566a",
+        "§ 547",
+        "§ 562b",
+        "§ 562a"
+      ],
+      "latency_s": 0.29,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "vorkaufsrecht",
+      "question": "Meine Mietwohnung wurde in eine Eigentumswohnung umgewandelt und soll verkauft werden. Habe ich ein Vorkaufsrecht?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 577"
+      ],
+      "retrieved": [
+        "§ 577",
+        "§ 577a",
+        "§ 566",
+        "§ 566b",
+        "§ 562a"
+      ],
+      "latency_s": 0.25,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "umwandlung-eigenbedarf",
+      "question": "Der Käufer meiner umgewandelten Wohnung will sofort Eigenbedarf anmelden. Darf er das?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 577a"
+      ],
+      "retrieved": [
+        "§ 577",
+        "§ 577a",
+        "§ 567a",
+        "§ 562b",
+        "§ 566b"
+      ],
+      "latency_s": 0.25,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "kuendigung-begruendung",
+      "question": "Muss mein Vermieter in der Kündigung einen Grund angeben?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 573"
+      ],
+      "retrieved": [
+        "§ 573",
+        "§ 569",
+        "§ 543",
+        "§ 569",
+        "§ 574"
+      ],
+      "latency_s": 0.25,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "zweifamilienhaus",
+      "question": "Ich wohne in einem Zweifamilienhaus, in dem auch mein Vermieter lebt. Kann er mir ohne Grund kündigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 573a"
+      ],
+      "retrieved": [
+        "§ 573a",
+        "§ 573b",
+        "§ 573",
+        "§ 576",
+        "§ 574"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "kuendigungsfrist-vermieter-lange-mietdauer",
+      "question": "Ich wohne seit zehn Jahren in meiner Wohnung. Mit welcher Frist kann mein Vermieter kündigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 573c"
+      ],
+      "retrieved": [
+        "§ 576",
+        "§ 573c",
+        "§ 573a",
+        "§ 573b",
+        "§ 577a"
+      ],
+      "latency_s": 0.26,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "mietschulden-nachzahlen",
+      "question": "Mir wurde wegen Mietschulden fristlos gekündigt. Kann ich die Kündigung durch Nachzahlen noch abwenden?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 569",
+        "§ 543"
+      ],
+      "retrieved": [
+        "§ 569",
+        "§ 576",
+        "§ 547",
+        "§ 574",
+        "§ 573b"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "hausfrieden",
+      "question": "Ein Mieter im Haus terrorisiert seit Monaten alle Nachbarn. Kann ihm der Vermieter deshalb fristlos kündigen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 569",
+        "§ 543"
+      ],
+      "retrieved": [
+        "§ 573b",
+        "§ 576",
+        "§ 573a",
+        "§ 573c",
+        "§ 573"
+      ],
+      "latency_s": 0.24,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "haertefall-widerspruch",
+      "question": "Ich bin 85 und finde keine neue Wohnung. Kann ich mich gegen die Kündigung wehren?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 574",
+        "§ 574b"
+      ],
+      "retrieved": [
+        "§ 574",
+        "§ 576",
+        "§ 577a",
+        "§ 573a",
+        "§ 573"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "zeitmietvertrag",
+      "question": "Mein Vermieter will den Mietvertrag auf zwei Jahre befristen. Darf er das einfach so?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 575"
+      ],
+      "retrieved": [
+        "§ 544",
+        "§ 575",
+        "§ 550",
+        "§ 545",
+        "§ 573a"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "weiterwohnen-nach-ablauf",
+      "question": "Mein Mietvertrag ist ausgelaufen, aber ich wohne einfach weiter. Was passiert jetzt?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 545"
+      ],
+      "retrieved": [
+        "§ 562a",
+        "§ 542",
+        "§ 545",
+        "§ 550",
+        "§ 574c"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "verspaeteter-auszug",
+      "question": "Ich ziehe zwei Wochen später aus als vereinbart. Was kann mein Vermieter von mir verlangen?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 546a"
+      ],
+      "retrieved": [
+        "§ 576",
+        "§ 573c",
+        "§ 573b",
+        "§ 571",
+        "§ 573a"
+      ],
+      "latency_s": 0.23,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "moebliertes-zimmer",
+      "question": "Habe ich vollen Kündigungsschutz, wenn ich ein möbliertes Zimmer in der Wohnung meines Vermieters gemietet habe?",
+      "type": "answerable",
+      "category": "standard",
+      "expected": [
+        "§ 549",
+        "§ 573c"
+      ],
+      "retrieved": [
+        "§ 573a",
+        "§ 576",
+        "§ 573b",
+        "§ 573",
+        "§ 573c"
+      ],
+      "latency_s": 0.3,
+      "hit": 1.0,
+      "reciprocal_rank": 0.2
+    },
+    {
+      "id": "oos-ummelden",
+      "question": "Innerhalb welcher Frist muss ich mich nach dem Umzug beim Bürgeramt ummelden?",
+      "type": "out_of_scope",
+      "category": "standard",
+      "expected": [],
+      "retrieved": [
+        "§ 577a",
+        "§ 566e",
+        "§ 576",
+        "§ 555c",
+        "§ 555d"
+      ],
+      "latency_s": 0.22
+    },
+    {
+      "id": "oos-grunderwerbsteuer",
+      "question": "Wie hoch ist die Grunderwerbsteuer, wenn ich eine Eigentumswohnung kaufe?",
+      "type": "out_of_scope",
+      "category": "standard",
+      "expected": [],
+      "retrieved": [
+        "§ 577a",
+        "§ 567b",
+        "§ 577",
+        "§ 566",
+        "§ 558"
+      ],
+      "latency_s": 0.22
+    },
+    {
+      "id": "oos-wohngeld",
+      "question": "Habe ich Anspruch auf Wohngeld?",
+      "type": "out_of_scope",
+      "category": "standard",
+      "expected": [],
+      "retrieved": [
+        "§ 576a",
+        "§ 576b",
+        "§ 558",
+        "§ 558",
+        "§ 549"
+      ],
+      "latency_s": 0.23
+    },
+    {
+      "id": "oos-handwerker-eigenheim",
+      "question": "Der Handwerker hat in meinem eigenen Haus das Dach schlecht gedeckt. Welche Rechte habe ich?",
+      "type": "out_of_scope",
+      "category": "standard",
+      "expected": [],
+      "retrieved": [
+        "§ 536b",
+        "§ 536a",
+        "§ 571",
+        "§ 536d",
+        "§ 567"
+      ],
+      "latency_s": 0.23
+    },
+    {
+      "id": "hard-mieterhoehung-25-prozent",
+      "question": "Mein Vermieter verlangt mit Verweis auf den Mietspiegel 25 % mehr Miete. Muss ich zustimmen, oder kann ich stattdessen kündigen?",
+      "type": "answerable",
+      "category": "multi_paragraph",
+      "expected": [
+        "§ 558",
+        "§ 561"
+      ],
+      "retrieved": [
+        "§ 558",
+        "§ 558b",
+        "§ 558a",
+        "§ 558",
+        "§ 573b"
+      ],
+      "latency_s": 0.24,
+      "hit": 0.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "hard-eigenbedarf-per-email",
+      "question": "Mein Vermieter hat mir nach sechs Jahren wegen Eigenbedarf gekündigt, aber nur per E-Mail. Ist die Kündigung wirksam?",
+      "type": "answerable",
+      "category": "multi_paragraph",
+      "expected": [
+        "§ 568",
+        "§ 573"
+      ],
+      "retrieved": [
+        "§ 576",
+        "§ 573a",
+        "§ 573",
+        "§ 569",
+        "§ 543"
+      ],
+      "latency_s": 0.24,
+      "hit": 0.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "hard-mietpreisbremse-vormiete",
+      "question": "Meine neue Wohnung liegt in einem Gebiet mit Mietpreisbremse und kostet 30 % mehr als die Vergleichsmiete. Der Vermieter sagt, der Vormieter habe genauso viel gezahlt. Ist das zulässig?",
+      "type": "answerable",
+      "category": "multi_paragraph",
+      "expected": [
+        "§ 556e",
+        "§ 556g"
+      ],
+      "retrieved": [
+        "§ 558",
+        "§ 558",
+        "§ 556g",
+        "§ 559",
+        "§ 556e"
+      ],
+      "latency_s": 0.27,
+      "hit": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "hard-staffelmiete-plus-mietspiegel",
+      "question": "Ich habe eine Staffelmiete. Jetzt will der Vermieter die Miete zusätzlich an den Mietspiegel anpassen. Geht das?",
+      "type": "answerable",
+      "category": "multi_paragraph",
+      "expected": [
+        "§ 557a"
+      ],
+      "retrieved": [
+        "§ 558",
+        "§ 557a",
+        "§ 557",
+        "§ 558",
+        "§ 558c"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "hard-nebenkosten-zu-spaet",
+      "question": "Die Nebenkostenabrechnung für das Kalenderjahr 2024 kam erst im Februar 2026, mit 400 Euro Nachforderung. Muss ich zahlen?",
+      "type": "answerable",
+      "category": "multi_paragraph",
+      "expected": [
+        "§ 556"
+      ],
+      "retrieved": [
+        "§ 556",
+        "§ 556",
+        "§ 560",
+        "§ 556g",
+        "§ 579"
+      ],
+      "latency_s": 0.22,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "hard-kaution-sechs-monate",
+      "question": "Mein Vermieter verlangt sechs Monatsmieten Kaution, weil ich Student bin. Das ist doch in Ordnung, wenn ich unterschreibe?",
+      "type": "answerable",
+      "category": "false_premise",
+      "expected": [
+        "§ 551"
+      ],
+      "retrieved": [
+        "§ 551",
+        "§ 548",
+        "§ 556g",
+        "§ 566a",
+        "§ 558b"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "hard-vermieter-kuendigt-ohne-grund",
+      "question": "Mein Vermieter kann mir doch genauso wie ich mit drei Monaten Frist und ohne Grund kündigen, oder?",
+      "type": "answerable",
+      "category": "false_premise",
+      "expected": [
+        "§ 573",
+        "§ 573c"
+      ],
+      "retrieved": [
+        "§ 573a",
+        "§ 573c",
+        "§ 573b",
+        "§ 576",
+        "§ 569"
+      ],
+      "latency_s": 0.24,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "hard-modernisierung-elf-prozent",
+      "question": "Nach einer Modernisierung darf der Vermieter 11 Prozent der Kosten auf die Jahresmiete umlegen, richtig?",
+      "type": "answerable",
+      "category": "false_premise",
+      "expected": [
+        "§ 559"
+      ],
+      "retrieved": [
+        "§ 559",
+        "§ 559",
+        "§ 559e",
+        "§ 556e",
+        "§ 559c"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "hard-minderung-ausgeschlossen",
+      "question": "In meinem Mietvertrag steht, dass Mietminderung ausgeschlossen ist. Kann ich deshalb wirklich nie mindern?",
+      "type": "answerable",
+      "category": "false_premise",
+      "expected": [
+        "§ 536"
+      ],
+      "retrieved": [
+        "§ 536d",
+        "§ 536",
+        "§ 573b",
+        "§ 558",
+        "§ 572"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "hard-ausland-keine-miete",
+      "question": "Ich bin drei Monate im Ausland und nutze die Wohnung nicht. Dann muss ich in der Zeit auch keine Miete zahlen, oder?",
+      "type": "answerable",
+      "category": "false_premise",
+      "expected": [
+        "§ 537"
+      ],
+      "retrieved": [
+        "§ 573a",
+        "§ 573c",
+        "§ 576",
+        "§ 575",
+        "§ 573b"
+      ],
+      "latency_s": 0.24,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "hard-modernisierung-minderung",
+      "question": "Während der Fassadendämmung ist es seit Wochen laut und staubig. Darf ich die Miete mindern?",
+      "type": "answerable",
+      "category": "edge_case",
+      "expected": [
+        "§ 536"
+      ],
+      "retrieved": [
+        "§ 555d",
+        "§ 559",
+        "§ 536",
+        "§ 558",
+        "§ 559"
+      ],
+      "latency_s": 0.27,
+      "hit": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "hard-studentenwohnheim",
+      "question": "Ich wohne in einem Studentenwohnheim. Gilt für mich die Kappungsgrenze bei Mieterhöhungen?",
+      "type": "answerable",
+      "category": "edge_case",
+      "expected": [
+        "§ 549"
+      ],
+      "retrieved": [
+        "§ 558",
+        "§ 558",
+        "§ 549",
+        "§ 559",
+        "§ 559"
+      ],
+      "latency_s": 0.26,
+      "hit": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "hard-voruebergehend-gemietet",
+      "question": "Ich habe eine Wohnung nur für die zwei Monate meines Projekts gemietet. Habe ich denselben Kündigungsschutz wie ein normaler Mieter?",
+      "type": "answerable",
+      "category": "edge_case",
+      "expected": [
+        "§ 549",
+        "§ 573c"
+      ],
+      "retrieved": [
+        "§ 573c",
+        "§ 573a",
+        "§ 576",
+        "§ 573b",
+        "§ 575a"
+      ],
+      "latency_s": 0.25,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "hard-werkswohnung",
+      "question": "Ich wohne in einer Werkswohnung und habe meinen Job gekündigt. Wie schnell kann mir mein Arbeitgeber die Wohnung kündigen?",
+      "type": "answerable",
+      "category": "edge_case",
+      "expected": [
+        "§ 576"
+      ],
+      "retrieved": [
+        "§ 576",
+        "§ 573c",
+        "§ 573a",
+        "§ 573b",
+        "§ 577a"
+      ],
+      "latency_s": 0.23,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "hard-maengelverzicht-arglist",
+      "question": "Ich habe im Mietvertrag auf Ansprüche wegen Mängeln verzichtet. Jetzt zeigt sich, dass der Vermieter den Hausschwamm kannte und verschwiegen hat. Bin ich an den Verzicht gebunden?",
+      "type": "answerable",
+      "category": "edge_case",
+      "expected": [
+        "§ 536d",
+        "§ 536"
+      ],
+      "retrieved": [
+        "§ 536d",
+        "§ 536b",
+        "§ 536",
+        "§ 536a",
+        "§ 541"
+      ],
+      "latency_s": 0.22,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "hard-miete-vorausbezahlt",
+      "question": "Ich habe die Miete für ein halbes Jahr im Voraus bezahlt, aber das Mietverhältnis endet schon nach zwei Monaten. Bekomme ich den Rest zurück?",
+      "type": "answerable",
+      "category": "edge_case",
+      "expected": [
+        "§ 547"
+      ],
+      "retrieved": [
+        "§ 547",
+        "§ 546a",
+        "§ 546",
+        "§ 548",
+        "§ 566b"
+      ],
+      "latency_s": 0.26,
+      "hit": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "hard-ladenlokal",
+      "question": "Mein Vermieter will mir mein Ladenlokal ohne Grund kündigen. Darf er das, und mit welcher Frist?",
+      "type": "answerable",
+      "category": "edge_case",
+      "expected": [
+        "§ 580a",
+        "§ 578"
+      ],
+      "retrieved": [
+        "§ 573b",
+        "§ 576",
+        "§ 573c",
+        "§ 573",
+        "§ 573a"
+      ],
+      "latency_s": 0.24,
+      "hit": 0.0,
+      "reciprocal_rank": 0.0
+    },
+    {
+      "id": "oos-hard-maklerprovision",
+      "question": "Muss ich als Mieter die Maklerprovision zahlen, wenn der Vermieter den Makler beauftragt hat?",
+      "type": "out_of_scope",
+      "category": "out_of_scope_hard",
+      "expected": [],
+      "retrieved": [
+        "§ 556g",
+        "§ 556",
+        "§ 556",
+        "§ 566",
+        "§ 566c"
+      ],
+      "latency_s": 0.24
+    },
+    {
+      "id": "oos-hard-nachbar-eigenheim",
+      "question": "Mein Nachbar im Haus nebenan lässt jeden Abend laute Musik laufen. Was kann ich als Hauseigentümer dagegen tun?",
+      "type": "out_of_scope",
+      "category": "out_of_scope_hard",
+      "expected": [],
+      "retrieved": [
+        "§ 541",
+        "§ 554",
+        "§ 559d",
+        "§ 567",
+        "§ 573b"
+      ],
+      "latency_s": 0.24
+    },
+    {
+      "id": "oos-hard-kleingarten",
+      "question": "Mit welcher Frist kann ich meinen gepachteten Kleingarten kündigen?",
+      "type": "out_of_scope",
+      "category": "out_of_scope_hard",
+      "expected": [],
+      "retrieved": [
+        "§ 576",
+        "§ 573c",
+        "§ 580a",
+        "§ 573b",
+        "§ 575a"
+      ],
+      "latency_s": 0.21
+    },
+    {
+      "id": "oos-hard-mieteinnahmen-steuer",
+      "question": "Muss ich die Mieteinnahmen aus meiner Einliegerwohnung versteuern?",
+      "type": "out_of_scope",
+      "category": "out_of_scope_hard",
+      "expected": [],
+      "retrieved": [
+        "§ 556g",
+        "§ 559a",
+        "§ 556g",
+        "§ 553",
+        "§ 557b"
+      ],
+      "latency_s": 0.24
+    },
+    {
+      "id": "oos-hard-schufa",
+      "question": "Darf ein Vermieter schon bei der Wohnungsbesichtigung eine Schufa-Auskunft von mir verlangen?",
+      "type": "out_of_scope",
+      "category": "out_of_scope_hard",
+      "expected": [],
+      "retrieved": [
+        "§ 556g",
+        "§ 556g",
+        "§ 553",
+        "§ 551",
+        "§ 577"
+      ],
+      "latency_s": 0.22
+    }
+  ]
+}
