@@ -3,6 +3,7 @@ namespace :eval do
     Evaluation::Runner.new(
       strategy: ENV.fetch("STRATEGY", Rails.configuration.x.rag.chunk_strategy),
       k: ENV.fetch("K", Rails.configuration.x.rag.top_k).to_i,
+      search: ENV.fetch("SEARCH", Rails.configuration.x.rag.search_mode),
       with_answers: with_answers,
       with_judge: with_judge
     ).call

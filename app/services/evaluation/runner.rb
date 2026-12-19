@@ -9,19 +9,21 @@ module Evaluation
                    results_dir: Rails.root.join("eval/results"),
                    strategy: Rails.configuration.x.rag.chunk_strategy,
                    k: Rails.configuration.x.rag.top_k,
+                   search: Rails.configuration.x.rag.search_mode,
                    with_answers: false,
                    with_judge: false)
       @questions_path = questions_path
       @results_dir = results_dir
       @strategy = strategy
       @k = k
+      @search = search
       @with_answers = with_answers
       @with_judge = with_answers && with_judge
     end
 
     def call
       questions = YAML.load_file(@questions_path).fetch("questions")
-      retriever = Retriever.new(strategy: @strategy)
+      retriever = Retriever.new(strategy: @strategy, mode: @search)
       @answerer = Answerer.new(retriever: retriever) if @with_answers
       @retriever = retriever
       @judge = Judge.new if @with_judge
@@ -84,6 +86,7 @@ module Evaluation
       summary = {
         "run_at" => Time.current.iso8601,
         "strategy" => @strategy,
+        "search" => @search,
         "k" => @k,
         "embedding_model" => Rails.configuration.x.rag.embedding_model,
         "llm_model" => (ENV["LLM_MODEL"].presence if @with_answers),
@@ -110,7 +113,7 @@ module Evaluation
     def write(summary, rows)
       FileUtils.mkdir_p(@results_dir)
       mode = @with_judge ? "judge" : (@with_answers ? "full" : "retrieval")
-      path = @results_dir.join("#{Time.current.strftime('%Y-%m-%d_%H%M')}_#{@strategy}_k#{@k}_#{mode}.json")
+      path = @results_dir.join("#{Time.current.strftime('%Y-%m-%d_%H%M')}_#{@strategy}_#{@search}_k#{@k}_#{mode}.json")
       File.write(path, JSON.pretty_generate("summary" => summary, "rows" => rows))
       path
     end
@@ -123,7 +126,7 @@ module Evaluation
       puts
       puts "| Variante | Hit@#{@k} | MRR | Ablehnung korrekt | Faithfulness | Correctness | Ø Latenz (s) |"
       puts "|---|---|---|---|---|---|---|"
-      puts "| #{@strategy}, k=#{@k} | #{fmt.call(summary['hit_at_k'])} | #{fmt.call(summary['mrr'])} | " \
+      puts "| #{@strategy}, #{@search}, k=#{@k} | #{fmt.call(summary['hit_at_k'])} | #{fmt.call(summary['mrr'])} | " \
            "#{fmt.call(summary['refusal_accuracy'])} | #{fmt.call(summary['faithfulness'])} | " \
            "#{fmt.call(summary['correctness'])} | #{fmt.call(summary['avg_latency_s'])} |"
       puts
