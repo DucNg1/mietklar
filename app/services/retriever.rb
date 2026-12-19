@@ -5,7 +5,9 @@
 #   hybrid – vector search + Postgres full-text search (German stemming),
 #            merged with Reciprocal Rank Fusion (RRF)
 #
-# Further ideas: a reranker, query rewriting.
+# Optionally (rerank: true) an LLM re-sorts the top candidates first, see Reranker.
+#
+# Further ideas: query rewriting.
 # Measure every change with `bin/rails eval:retrieval`.
 class Retriever
   MODES = %w[vector hybrid].freeze
@@ -18,8 +20,10 @@ class Retriever
   def initialize(embedder: Embedder.new,
                  strategy: Rails.configuration.x.rag.chunk_strategy,
                  mode: Rails.configuration.x.rag.search_mode,
-                 candidates: 30,
-                 common_term_cutoff: 0.25)
+                 candidates: Rails.configuration.x.rag.rerank_candidates,
+                 common_term_cutoff: 0.25,
+                 rerank: Rails.configuration.x.rag.rerank,
+                 reranker: nil)
     raise ArgumentError, "Unbekannter Suchmodus: #{mode}" unless MODES.include?(mode)
 
     @embedder = embedder
@@ -27,13 +31,14 @@ class Retriever
     @mode = mode
     @candidates = candidates
     @common_term_cutoff = common_term_cutoff
+    @reranker = reranker || (Reranker.new if rerank)
   end
 
   def call(question, k: Rails.configuration.x.rag.top_k)
     vector = @embedder.embed_one(question)
-    return vector_search(vector, k) if @mode == "vector"
-
-    hybrid_search(question, vector, k)
+    limit = @reranker ? [ @candidates, k ].max : k
+    results = @mode == "vector" ? vector_search(vector, limit) : hybrid_search(question, vector, limit)
+    @reranker ? @reranker.call(question, results, k: k) : results
   end
 
   # Merges several rankings (arrays of ids, best first) into one.

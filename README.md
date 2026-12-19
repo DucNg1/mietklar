@@ -60,6 +60,7 @@ bin/rails eval:full                 # + Antworten und Ablehnungen
 JUDGE=1 bin/rails eval:full         # + LLM-as-judge
 STRATEGY=fixed K=3 bin/rails eval:retrieval   # Varianten vergleichen
 SEARCH=hybrid bin/rails eval:retrieval        # Vektor- + Volltextsuche (RRF)
+RERANK=1 bin/rails eval:retrieval             # LLM sortiert die Top-30 neu
 ```
 
 | Metrik | Bedeutung |
@@ -80,7 +81,7 @@ Jeder Lauf speichert die Details unter `eval/results/`.
 | fixed (500 Zeichen), k=5 (nur Retrieval) | 0.85 | 0.72 | – | – | – | 0.24 |
 | paragraph + Hybrid Search (RRF), k=5 (nur Retrieval) | 0.63 | 0.46 | – | – | – | 0.27 |
 | fixed + Hybrid Search (RRF), k=5 (nur Retrieval) | 0.67 | 0.51 | – | – | – | 0.26 |
-| _+ Reranker_ | | | | | | |
+| paragraph + Reranker (LLM, Top-30), k=5 | 1.00 | 0.99 | 1.00 | 1.00 | 0.97 | 6.29 |
 
 Stand 2026-12-19, 68 Fragen (60 beantwortbar, 8 fachfremd). Antworten und Judge: Standardmodell von RubyLLM (`gpt-6.1-sol`), Embeddings `text-embedding-3-small`. Faithfulness und Correctness beziehen sich nur auf die 53 beantworteten Fragen; 7 beantwortbare Fragen (11,7 %) wurden fälschlich abgelehnt, alle, weil der richtige Paragraph nicht unter den Top-5 war. Da dasselbe Modell antwortet und bewertet, sind die Judge-Werte eher optimistisch.
 
@@ -90,6 +91,14 @@ fachsprachlich („Eigenbedarf“ steht nicht in § 573, „Boiler“ nicht in �
 Volltextsuche trifft deshalb vor allem Allerweltswörter, und RRF gewichtet dieses Rauschen
 gleich stark wie die Vektorsuche (16 Fragen verloren, 2 gewonnen). Ohne den Filter für
 häufige Begriffe: Hit@5 0.67, MRR 0.49. Standard bleibt daher `RAG_SEARCH=vector`.
+
+Der Reranker (`RERANK=1`) setzt dort an, wo die Vektorsuche schwach war: Der richtige
+Paragraph lag bei allen 60 beantwortbaren Fragen schon unter den Top-30, aber oft nicht
+vorn. Ein LLM ordnet diese 30 Kandidaten neu; danach steht er bei 59 von 60 Fragen auf
+Platz 1. Fälschliche Ablehnungen sinken von 7 auf 1 (`moebliertes-zimmer`), Correctness
+steigt von 0.91 auf 0.97 (57 von 59). Der Preis: ein zusätzlicher LLM-Aufruf mit ~30
+Auszügen pro Frage, die Latenz verdoppelt sich etwa (3.1 → 6.3 s). Weil dasselbe Modell
+sortiert, antwortet und bewertet, gilt der Hinweis zu optimistischen Judge-Werten erst recht.
 
 ## Projektstruktur
 
