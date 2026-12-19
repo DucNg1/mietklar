@@ -75,7 +75,7 @@ Jeder Lauf speichert die Details unter `eval/results/`.
 
 | Variante | Hit@5 | MRR | Ablehnung korrekt | Faithfulness | Correctness | Ø Latenz (s) |
 |---|---|---|---|---|---|---|
-| _Baseline: paragraph, k=5_ | | | | | | |
+| Baseline: paragraph, k=5 (68 Fragen, nur Retrieval) | 0.87 | 0.68 | – | – | – | 0.25 |
 | _fixed (500 Zeichen), k=5_ | | | | | | |
 | _+ Hybrid Search_ | | | | | | |
 | _+ Reranker_ | | | | | | |
