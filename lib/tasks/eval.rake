@@ -4,6 +4,7 @@ namespace :eval do
       strategy: ENV.fetch("STRATEGY", Rails.configuration.x.rag.chunk_strategy),
       k: ENV.fetch("K", Rails.configuration.x.rag.top_k).to_i,
       search: ENV.fetch("SEARCH", Rails.configuration.x.rag.search_mode),
+      rerank: ENV.fetch("RERANK", Rails.configuration.x.rag.rerank ? "1" : "0") == "1",
       with_answers: with_answers,
       with_judge: with_judge
     ).call

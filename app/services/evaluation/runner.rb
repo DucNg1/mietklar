@@ -10,6 +10,7 @@ module Evaluation
                    strategy: Rails.configuration.x.rag.chunk_strategy,
                    k: Rails.configuration.x.rag.top_k,
                    search: Rails.configuration.x.rag.search_mode,
+                   rerank: Rails.configuration.x.rag.rerank,
                    with_answers: false,
                    with_judge: false)
       @questions_path = questions_path
@@ -17,13 +18,14 @@ module Evaluation
       @strategy = strategy
       @k = k
       @search = search
+      @rerank = rerank
       @with_answers = with_answers
       @with_judge = with_answers && with_judge
     end
 
     def call
       questions = YAML.load_file(@questions_path).fetch("questions")
-      retriever = Retriever.new(strategy: @strategy, mode: @search)
+      retriever = Retriever.new(strategy: @strategy, mode: @search, rerank: @rerank)
       @answerer = Answerer.new(retriever: retriever) if @with_answers
       @retriever = retriever
       @judge = Judge.new if @with_judge
@@ -87,6 +89,8 @@ module Evaluation
         "run_at" => Time.current.iso8601,
         "strategy" => @strategy,
         "search" => @search,
+        "rerank" => @rerank,
+        "rerank_model" => ((ENV["RERANK_MODEL"].presence || ENV["LLM_MODEL"].presence) if @rerank),
         "k" => @k,
         "embedding_model" => Rails.configuration.x.rag.embedding_model,
         "llm_model" => (ENV["LLM_MODEL"].presence if @with_answers),
@@ -113,9 +117,13 @@ module Evaluation
     def write(summary, rows)
       FileUtils.mkdir_p(@results_dir)
       mode = @with_judge ? "judge" : (@with_answers ? "full" : "retrieval")
-      path = @results_dir.join("#{Time.current.strftime('%Y-%m-%d_%H%M')}_#{@strategy}_#{@search}_k#{@k}_#{mode}.json")
+      path = @results_dir.join("#{Time.current.strftime('%Y-%m-%d_%H%M')}_#{variant.gsub(', ', '_')}_k#{@k}_#{mode}.json")
       File.write(path, JSON.pretty_generate("summary" => summary, "rows" => rows))
       path
+    end
+
+    def variant
+      [ @strategy, @search, ("rerank" if @rerank) ].compact.join(", ")
     end
 
     def print_report(summary, path)
@@ -126,7 +134,7 @@ module Evaluation
       puts
       puts "| Variante | Hit@#{@k} | MRR | Ablehnung korrekt | Faithfulness | Correctness | Ø Latenz (s) |"
       puts "|---|---|---|---|---|---|---|"
-      puts "| #{@strategy}, #{@search}, k=#{@k} | #{fmt.call(summary['hit_at_k'])} | #{fmt.call(summary['mrr'])} | " \
+      puts "| #{variant}, k=#{@k} | #{fmt.call(summary['hit_at_k'])} | #{fmt.call(summary['mrr'])} | " \
            "#{fmt.call(summary['refusal_accuracy'])} | #{fmt.call(summary['faithfulness'])} | " \
            "#{fmt.call(summary['correctness'])} | #{fmt.call(summary['avg_latency_s'])} |"
       puts

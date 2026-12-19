@@ -67,6 +67,26 @@ class RetrieverTest < ActiveSupport::TestCase
     assert_not_includes common, "pfandrecht" # only in § 3
   end
 
+  # Reverses the candidates and records how many it was given.
+  class FakeReranker
+    attr_reader :received
+
+    def call(_question, results, k:)
+      @received = results.size
+      results.reverse.first(k)
+    end
+  end
+
+  test "with a reranker, more candidates are fetched and the reranker picks the top k" do
+    reranker = FakeReranker.new
+    found = Retriever.new(embedder: FakeEmbedder.new(axis(0)), strategy: "test", mode: "vector",
+                          candidates: 30, reranker: reranker)
+                     .call("Pfandrecht?", k: 1)
+
+    assert_equal 3, reranker.received # all three chunks, not just k
+    assert_equal [ "§ 3" ], found.map { |r| r.chunk.paragraph }
+  end
+
   test "unknown modes are rejected" do
     assert_raises(ArgumentError) { Retriever.new(embedder: FakeEmbedder.new(axis(0)), mode: "magic") }
   end
