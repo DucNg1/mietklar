@@ -1,4 +1,4 @@
-# Eval set for the Mietrecht RAG
+# Eval set for the Mietklar RAG
 #
 # This set is the core of the project: it is how you measure whether a change helps.
 # Goal: 50–80 questions. Tips:

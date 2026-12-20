@@ -17,3 +17,5 @@ services:
 
 volumes:
   pgdata:
+    # Fixed name: keeps the data from before the folder was renamed to mietklar.
+    name: mietrecht_rag_pgdata
