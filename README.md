@@ -3,6 +3,8 @@
 Ein Frage-Antwort-System zum deutschen Wohnraummietrecht (§§ 535–580a BGB).
 Es beantwortet Fragen in Alltagssprache, **belegt jede Aussage mit dem Paragraphen**
 und lehnt Fragen ab, die das Mietrecht nicht beantwortet.
+Die Oberfläche gibt es auf Deutsch und Englisch: Über den Sprachschalter (`?locale=en`)
+wechselt auch die Sprache der Antworten; zitiert wird weiterhin als [§ 551 BGB].
 Wie gut das gelingt, wird mit einem eigenen Eval-Set **gemessen**, nicht geschätzt.
 
 > 🎬 _Hier ein GIF oder einen Link zur Live-Demo einfügen._
@@ -84,7 +86,7 @@ Jeder Lauf speichert die Details unter `eval/results/`.
 | paragraph + Reranker (LLM, Top-30), k=5 | 1.00 | 0.99 | 1.00 | 1.00 | 0.97 | 6.29 |
 | paragraph + Reranker, k=5, **90 Fragen** inkl. schwerer Fragen | 1.00 | 0.99 | 1.00 | 1.00 | 0.97 | 6.32 |
 
-Stand 2026-12-19, 68 Fragen (60 beantwortbar, 8 fachfremd). Antworten und Judge: Standardmodell von RubyLLM (`gpt-6.1-sol`), Embeddings `text-embedding-3-small`. Faithfulness und Correctness beziehen sich nur auf die 53 beantworteten Fragen; 7 beantwortbare Fragen (11,7 %) wurden fälschlich abgelehnt, alle, weil der richtige Paragraph nicht unter den Top-5 war. Da dasselbe Modell antwortet und bewertet, sind die Judge-Werte eher optimistisch.
+Stand 2026-12-19, 68 Fragen (60 beantwortbar, 8 fachfremd); nur die letzte Zeile nutzt das erweiterte Set mit 90 Fragen (siehe unten). Antworten und Judge: Standardmodell von RubyLLM (`gpt-6.1-sol`), Embeddings `text-embedding-3-small`. Faithfulness und Correctness beziehen sich nur auf die 53 beantworteten Fragen; 7 beantwortbare Fragen (11,7 %) wurden fälschlich abgelehnt, alle, weil der richtige Paragraph nicht unter den Top-5 war. Da dasselbe Modell antwortet und bewertet, sind die Judge-Werte eher optimistisch.
 
 Hybrid Search (Volltext mit deutschem Stemming + Vektoren, Reciprocal Rank Fusion) ist hier
 deutlich schlechter als reine Vektorsuche: Die Fragen sind umgangssprachlich, das Gesetz
@@ -126,26 +128,37 @@ Nächster Hebel ist daher die Antwortqualität (Prompt) und ein unabhängiger Ju
 ```
 app/services/ingest/       BGB laden, parsen, chunken
 app/services/embedder.rb   Embeddings in Batches
-app/services/retriever.rb  Vektorsuche (pgvector)
+app/services/retriever.rb  Vektorsuche (pgvector), optional hybrid mit Volltext (RRF)
+app/services/reranker.rb   LLM sortiert die Suchtreffer neu (RAG_RERANK=1)
 app/services/answerer.rb   Antwort mit Zitaten oder Ablehnung
 app/services/evaluation/   Metriken, LLM-Judge, Eval-Runner
+config/locales/            Oberflächentexte Deutsch (de) und Englisch (en)
 eval/questions.yml         Eval-Set
 lib/tasks/                 rag:ingest, rag:ask, eval:retrieval, eval:full
 ```
 
 ## Roadmap
 
-- [ ] Eval-Set auf 50–80 geprüfte Fragen erweitern
-- [ ] Chunking-Strategien vergleichen (paragraph vs. fixed)
-- [ ] Hybrid Search: Postgres-Volltextsuche + Vektoren, Reciprocal Rank Fusion
-- [ ] Reranker
+- [x] Eval-Set erweitern (jetzt 90 Fragen, davon 22 schwere)
+- [x] Chunking-Strategien vergleichen (paragraph vs. fixed)
+- [x] Hybrid Search: Postgres-Volltextsuche + Vektoren, Reciprocal Rank Fusion
+- [x] Reranker
+- [x] Englische Oberfläche mit Sprachschalter
+- [ ] Antwortqualität verbessern (Prompt, einheitliche Anrede) und unabhängiger Judge
 - [ ] Query Rewriting (Alltagssprache → juristische Begriffe)
 - [ ] Retrieval-Eval in GitHub Actions bei jedem Pull Request
 - [ ] Deployment + Live-Demo
 
 ## Was nicht funktioniert hat
 
-_Hier ehrlich festhalten, welche Ideen die Zahlen nicht verbessert haben und warum._
+- **Hybrid Search** (Volltext + Vektoren mit RRF) senkte Hit@5 von 0.87 auf 0.63: Die
+  Fragen sind umgangssprachlich, das Gesetz fachsprachlich, die Volltextsuche trifft daher
+  vor allem Allerweltswörter. Ohne den Filter für häufige Begriffe ist es kaum besser (0.67).
+  Standard bleibt `RAG_SEARCH=vector`, Details unter [Ergebnisse](#ergebnisse).
+- **Fixed Chunking** (500 Zeichen) verbessert MRR leicht (0.68 → 0.72), senkt aber Hit@5
+  (0.87 → 0.85). Standard bleibt `RAG_CHUNK_STRATEGY=paragraph`.
+- **Der LLM-Judge** übersieht inhaltliche Schwächen, die eine manuelle Durchsicht findet
+  (siehe schwerere Fragen); seine Werte sind eher optimistisch.
 
 ## Hinweis
 
